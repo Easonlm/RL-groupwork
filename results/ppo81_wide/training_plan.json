@@ -1,0 +1,50 @@
+{
+  "mode": "full",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "training_config": {
+    "learning_rate": 0.0003,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "hidden_sizes": [
+      256,
+      256
+    ],
+    "total_timesteps": 500000,
+    "device": "cpu",
+    "torch_threads": 1,
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "eval_every": 10240,
+    "checkpoint_every": 50000,
+    "steps": 501760,
+    "validation_per_load": 4
+  },
+  "parameter_counts": {
+    "actor": 117841,
+    "critic": 97281,
+    "total": 215122
+  },
+  "manifests": {
+    "train": "2a88b6060c066998a6dd12766640f78740ed9e685e34811efcda7b018333adf5",
+    "validation": "fdaaab9637c02ae0fbffee340612b4e8c1c9d3209ee8e06728e86fe40399e944"
+  },
+  "source_sha256": {
+    "experiments/train_ppo81_wide.py": "6aa58c3565ac366431ab1e45a5b17e5211b6dc30be4d2fc2f9e1599dae75d410",
+    "experiments/train.py": "7f3a36237f1eb1f3d725f8ea81e00e2f9a710f9ccb74379512d0ae1e500ed738",
+    "experiments/validation.py": "6c9235e722502fc2fdb7582b6a0ec2f0abe362fa96c40cbb5b2faa70ad7e8ee7"
+  }
+}

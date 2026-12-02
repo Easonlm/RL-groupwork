@@ -1,0 +1,199 @@
+{
+  "generator_version": 1,
+  "split": "validation",
+  "nodes": [
+    {
+      "node_id": 0,
+      "cpu": 8,
+      "memory": 16,
+      "speed": 1.0
+    },
+    {
+      "node_id": 1,
+      "cpu": 16,
+      "memory": 32,
+      "speed": 1.5
+    },
+    {
+      "node_id": 2,
+      "cpu": 32,
+      "memory": 64,
+      "speed": 2.0
+    },
+    {
+      "node_id": 3,
+      "cpu": 16,
+      "memory": 64,
+      "speed": 1.2
+    }
+  ],
+  "workload": {
+    "task_count": 200,
+    "short_fraction": 0.7,
+    "short_work": [
+      5,
+      20
+    ],
+    "long_work": [
+      40,
+      100
+    ],
+    "cpu_choices": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "memory_choices": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "estimation_error": 0.15,
+    "loads": {
+      "low": 0.25,
+      "medium": 0.6,
+      "high": 1.05,
+      "burst": 0.65
+    },
+    "burst_period": 60,
+    "burst_length": 15,
+    "burst_peak": 2.8
+  },
+  "capacity": 0.6245595012198427,
+  "split_options": {
+    "seed": 6202,
+    "per_load": 4
+  },
+  "scenarios": {
+    "low": {
+      "base": "low"
+    },
+    "medium": {
+      "base": "medium"
+    },
+    "high": {
+      "base": "high"
+    },
+    "burst": {
+      "base": "burst"
+    }
+  },
+  "sequences": [
+    {
+      "sequence_id": "validation-low-00",
+      "load": "low",
+      "seed": 15051588258894592997,
+      "file": "validation-low-00.csv",
+      "sha256": "b8956d343562ef5f5aa1fbd9b32bae3c438e96f2bc83a9312e43cc9fa9de7071"
+    },
+    {
+      "sequence_id": "validation-low-01",
+      "load": "low",
+      "seed": 4742185699251954100,
+      "file": "validation-low-01.csv",
+      "sha256": "545d07807a653c8cab3751b0ea63afb7258b4973e8a81fd3594765a4a88865de"
+    },
+    {
+      "sequence_id": "validation-low-02",
+      "load": "low",
+      "seed": 760153327874687655,
+      "file": "validation-low-02.csv",
+      "sha256": "fa1e355951153f027f238693f6a67a2f48a91ed4ba32a3bbf1d14a42c4e85544"
+    },
+    {
+      "sequence_id": "validation-low-03",
+      "load": "low",
+      "seed": 12416194157079143689,
+      "file": "validation-low-03.csv",
+      "sha256": "0a830f17636056c9ba92a886aa7c898b0df6d884dcaf5b6d6e2e4f353e64465b"
+    },
+    {
+      "sequence_id": "validation-medium-00",
+      "load": "medium",
+      "seed": 9369727336066771030,
+      "file": "validation-medium-00.csv",
+      "sha256": "b079f3ba5e452f5d89fc064bcc13ae49ea82afb1dfb156efab8039c2b866d133"
+    },
+    {
+      "sequence_id": "validation-medium-01",
+      "load": "medium",
+      "seed": 15613423951238941777,
+      "file": "validation-medium-01.csv",
+      "sha256": "f78e92f6b277fd3bd650d333c8032e5799cda95d596814d7eb6347c13985d497"
+    },
+    {
+      "sequence_id": "validation-medium-02",
+      "load": "medium",
+      "seed": 9419605331389705123,
+      "file": "validation-medium-02.csv",
+      "sha256": "66e620f536ba3c3924b923083dc91fe99429d97eceb44090a95ae3c6127c9d2b"
+    },
+    {
+      "sequence_id": "validation-medium-03",
+      "load": "medium",
+      "seed": 12422981994907030669,
+      "file": "validation-medium-03.csv",
+      "sha256": "61173a6d8f127f7c80ac2609461f8587145201a721cfa9b2432d69e86567d052"
+    },
+    {
+      "sequence_id": "validation-high-00",
+      "load": "high",
+      "seed": 15316779189546237372,
+      "file": "validation-high-00.csv",
+      "sha256": "f54ba7c30721682bf81a72cb1f5121fe2dc10162345e97d55eea227d2f70cd14"
+    },
+    {
+      "sequence_id": "validation-high-01",
+      "load": "high",
+      "seed": 5571384465580187469,
+      "file": "validation-high-01.csv",
+      "sha256": "d7b1c394fd2f36a0386e62e5582aa776c1341dc041d10fabedd310a4cfcda2a6"
+    },
+    {
+      "sequence_id": "validation-high-02",
+      "load": "high",
+      "seed": 17102071169010719985,
+      "file": "validation-high-02.csv",
+      "sha256": "36ffa4c885906da12c804ef9c91e407f8d45e026f6989bd34959d3d5cdbb342c"
+    },
+    {
+      "sequence_id": "validation-high-03",
+      "load": "high",
+      "seed": 14101505666836974532,
+      "file": "validation-high-03.csv",
+      "sha256": "3343a97a728f43544cb3a5a951c67fa75507835269e00bd955f3290f4432cea0"
+    },
+    {
+      "sequence_id": "validation-burst-00",
+      "load": "burst",
+      "seed": 14936564698481937658,
+      "file": "validation-burst-00.csv",
+      "sha256": "0577a7ed959eea484585489eb2aad8dfaf8ddfae513bcab9d2f77c5b96300026"
+    },
+    {
+      "sequence_id": "validation-burst-01",
+      "load": "burst",
+      "seed": 2305421527583793164,
+      "file": "validation-burst-01.csv",
+      "sha256": "3029fa66d6e0e0512df9681483aa13dbc641467efeb27e3b9d772439631f06de"
+    },
+    {
+      "sequence_id": "validation-burst-02",
+      "load": "burst",
+      "seed": 17471586255275632092,
+      "file": "validation-burst-02.csv",
+      "sha256": "96ed5f883321ddf68e0d4e2346718f04c30ba53fa23ddb1aaca7ac05c5b5237a"
+    },
+    {
+      "sequence_id": "validation-burst-03",
+      "load": "burst",
+      "seed": 1660718209165510057,
+      "file": "validation-burst-03.csv",
+      "sha256": "d6909a35cd3b592d5a55ca8937c7c970a808342b788d80a1a93a682b9db168de"
+    }
+  ]
+}

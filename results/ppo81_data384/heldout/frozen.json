@@ -1,0 +1,241 @@
+{
+  "candidate": "PPO-Age-384",
+  "baselines": [
+    "PPO-Age-ETA1",
+    "SJF",
+    "Aging"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "inference_mask": {
+    "label": "PPO-Age-ETA1",
+    "role": "primary",
+    "task_order": "age_subtraction",
+    "task_score": "estimated_duration - 0.05 * waiting",
+    "age_weight": 0.05,
+    "eta_slack": 1
+  },
+  "training_policy": "original PPO-81 resource feasibility mask",
+  "selection": [
+    "overall_unfinished_ratio",
+    "overall_cost_per_task",
+    "earliest_step"
+  ],
+  "primary_load": "high",
+  "secondary_load": "overall",
+  "metrics": [
+    "completion_rate",
+    "short_mean_wait",
+    "p95_wait",
+    "mean_turnaround"
+  ],
+  "bootstrap": {
+    "seed": 20261,
+    "resamples": 10000
+  },
+  "paired_unit": "sequence, with the three PPO seeds averaged within sequence",
+  "expanded_training_per_load": 96,
+  "training_addition_seed": 13531,
+  "split": "ppo81_train384_test",
+  "split_options": {
+    "seed": 14717,
+    "per_load": 20
+  },
+  "experiment": {
+    "candidate_limit": 20,
+    "max_time": 4000,
+    "reward_scale": 20.0,
+    "aging_alpha": 0.05,
+    "normalization": {
+      "duration": 150,
+      "waiting": 400,
+      "backlog": 200
+    },
+    "workload": {
+      "task_count": 200,
+      "short_fraction": 0.7,
+      "short_work": [
+        5,
+        20
+      ],
+      "long_work": [
+        40,
+        100
+      ],
+      "cpu_choices": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "memory_choices": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "estimation_error": 0.15,
+      "loads": {
+        "low": 0.25,
+        "medium": 0.6,
+        "high": 1.05,
+        "burst": 0.65
+      },
+      "burst_period": 60,
+      "burst_length": 15,
+      "burst_peak": 2.8
+    },
+    "splits": {
+      "train": {
+        "seed": 5101,
+        "per_load": 24
+      },
+      "validation": {
+        "seed": 6202,
+        "per_load": 4
+      },
+      "validation_priority": {
+        "seed": 8517,
+        "per_load": 20
+      },
+      "test": {
+        "seed": 7303,
+        "per_load": 20
+      },
+      "generalization": {
+        "seed": 8404,
+        "per_load": 20
+      }
+    },
+    "generalization": {
+      "unseen_intensity": {
+        "base": "medium",
+        "intensity": 0.8
+      },
+      "long_heavy": {
+        "base": "medium",
+        "short_fraction": 0.45
+      },
+      "noisy_estimate": {
+        "base": "medium",
+        "estimation_error": 0.5
+      }
+    }
+  },
+  "nodes": [
+    {
+      "node_id": 0,
+      "cpu": 8,
+      "memory": 16,
+      "speed": 1.0
+    },
+    {
+      "node_id": 1,
+      "cpu": 16,
+      "memory": 32,
+      "speed": 1.5
+    },
+    {
+      "node_id": 2,
+      "cpu": 32,
+      "memory": 64,
+      "speed": 2.0
+    },
+    {
+      "node_id": 3,
+      "cpu": 16,
+      "memory": 64,
+      "speed": 1.2
+    }
+  ],
+  "source_sha256": {
+    "experiments/ppo81_hybrid.py": "a6a20258c2446917db5e716e565d49de32a7f22d9af357ac200e36d6e9556b26",
+    "experiments/validate_nodes.py": "3d674c23eee6cbe3018494d9c8eabbd3b08e9a3bc636909ff548f26fb3ac4db0",
+    "experiments/validate_runtime.py": "8ca1c9c9b917891e6e52189efa31a9859d3529763e9623c6b85ba9d35b3db6a0",
+    "experiments/evaluate.py": "6c7f73a1948104491614e1b622c4d6a114ec50ae48be47bed9db497080d67272",
+    "experiments/metrics.py": "c59c8051585fa3db38b11cab1132d3787f892b6ced783a9dbe4e1fd0a07aac9d",
+    "experiments/generate_data.py": "801a19f32c938bdd6de603a0e5e9be1504547d734582400c34bf18c301124d97",
+    "experiments/common.py": "e87278105387c11f613950a9521324974e86ca680620a424e3e149e41a2ca539",
+    "algorithms/base.py": "c3831dc1d4592a6f85b1776c4e2180ccb5a2626a7e6c622468155c1f477ccdd2",
+    "algorithms/aging.py": "4f9d2890c0ad355d3a8b3caa527c0dc6179cab73d8a91e87a24c94aed5d183aa",
+    "algorithms/sjf.py": "f88d824b7bd2641cee04f2c24710cca847056a9819369ca65207d064102ac6e5",
+    "algorithms/ppo.py": "e133b5fca13339c9e84b59260949d6e604eb8f59a8e25b9f8831afb2eb67eeb7",
+    "scheduler/environment.py": "1073d3d37609fbac36333cfc9e14ca79855b0fb20d723ee4ee9aae528c16344e",
+    "scheduler/observation.py": "bb6832db2b509a779281b80662527f20ba9aaebeabcba534bdb8a82ff1d6e6ef",
+    "scheduler/cluster.py": "30f8acaeb464c20b2d319ba93624c5ce6cbc09a97d36996c10394520a58f22db",
+    "scheduler/generator.py": "bdbcdbe955f631e4c52dd6d68c29e4543f086c6e3248db4c74c33393f6bc5b60",
+    "scheduler/node.py": "56d4b24c0cd531b8a0f8bc7e5d46ee88fc7456ba168e82d36e8e2d848caf9b84",
+    "scheduler/task.py": "7e3a656092c2616102e3fd3c3a5db4caace781b4659087407b0c9198bbdbf2bd",
+    "experiments/prepare_ppo81_data384.py": "21a99e74773f86657728daee0dee2d7fc9fa013276c72c06ab05fc69b2a25817",
+    "experiments/evaluate_ppo81_data384.py": "0ade2929280c344b8f399ae290e873affdc315e94f2e750827d1e30543608fc5",
+    "experiments/train.py": "7f3a36237f1eb1f3d725f8ea81e00e2f9a710f9ccb74379512d0ae1e500ed738",
+    "experiments/validation.py": "6c9235e722502fc2fdb7582b6a0ec2f0abe362fa96c40cbb5b2faa70ad7e8ee7",
+    "experiments/dqn_comparison.py": "11d61baa1f94675f84dc5f90616930669e9da041e7ac21451ee4e221ef4569f1"
+  },
+  "expanded": [
+    {
+      "candidate": "ppo81",
+      "seed": 42,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\ppo81_data384\\models\\full_backlog_seed42\\best_model.zip",
+      "sha256": "fe0313a0a7085eb0ba74bca15240cc12479c1cac464329632a7302ee3908548c",
+      "metadata_sha256": "86c45f365d8ae39002fd367bd617f690216c73136a6d6dc1e62d474471c5772c"
+    },
+    {
+      "candidate": "ppo81",
+      "seed": 43,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\ppo81_data384\\models\\full_backlog_seed43\\best_model.zip",
+      "sha256": "5477c613182169e88cdf123eadf339b4349033df8e6e741ad072acb29b03b977",
+      "metadata_sha256": "f070dc7b45143fba5019b37171fafe1508049eb6f10bc53c06a3a2ad17592e78"
+    },
+    {
+      "candidate": "ppo81",
+      "seed": 44,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\ppo81_data384\\models\\full_backlog_seed44\\best_model.zip",
+      "sha256": "d530248f303b8e5a9047863000f5a10d8cfcf55091abd0294ab2713f17143210",
+      "metadata_sha256": "babaab10ef0ae949c97dd4e56bbec324a1f40d88ccf5de0ca780edc691fb9e6a"
+    }
+  ],
+  "previous": [
+    {
+      "candidate": "ppo81",
+      "seed": 42,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_backlog_seed42\\best_model.zip",
+      "sha256": "0cbb33a02dc12ea3eafaa971cfbbf15f244d1c60b48c638ba27ec597c38bbbb4",
+      "metadata_sha256": "b02893574fe0135be3d13749a84e6dddb47df181fbd6d7f4df51ed1d0a20e84f"
+    },
+    {
+      "candidate": "ppo81",
+      "seed": 43,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_backlog_seed43\\best_model.zip",
+      "sha256": "5ecf90c8ac241e7a49cf7faee6c140f57180e64f3ffd57c658bfb3966192c4cc",
+      "metadata_sha256": "5a371003ce7ae2680beea0dfa0d5b178b1fc37e80b7116eac9dec417f22110d5"
+    },
+    {
+      "candidate": "ppo81",
+      "seed": 44,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_backlog_seed44\\best_model.zip",
+      "sha256": "3090b6752cef569722bd46dda7a4218385df500f114291861780d81aed941e7a",
+      "metadata_sha256": "ff79dec9a54d27b49ca30f563558afd81e2e82a58137e557d24f176f30ca2628"
+    }
+  ],
+  "prior_plan_path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\ppo81_hybrid\\frozen.json",
+  "prior_plan_sha256": "a57dbd63073a27e831c4b329d0040b5647d021e24dba6355fa329d0608fe26fc",
+  "earlier_manifests": {
+    "dqn_test/manifest.json": "4afc9e69d8774c0453c2e3f85b2fab90ce4d9bec98d459aa7a226c4a9d0ba2b5",
+    "generalization/manifest.json": "c165ee5be3ace3e272d0fe3c168484ec0ada2035557c7020aa27d015f34e144a",
+    "ppo81_hybrid_test/manifest.json": "4bd33f020fe99509e0462db8281ceb8af73a4d5cd173caf0077a7051598697db",
+    "ppo81_masked_test/manifest.json": "1b2424fdef49a89ce1b09510e63a0e066c25bc6c9793d9fedc2fd98fa4c51a42",
+    "ppo81_train384/train/manifest.json": "e6481de36f74e862daf4f0ff229e3d4bb6d4d3ce9724d7be8b1c603e67b32222",
+    "ppo81_train384/validation/manifest.json": "fdaaab9637c02ae0fbffee340612b4e8c1c9d3209ee8e06728e86fe40399e944",
+    "test/manifest.json": "dee8f8d71c83836b8c8a487f11177e1384e2672e63feadbe0f4999eaa11e143e",
+    "train/manifest.json": "2a88b6060c066998a6dd12766640f78740ed9e685e34811efcda7b018333adf5",
+    "validation/manifest.json": "fdaaab9637c02ae0fbffee340612b4e8c1c9d3209ee8e06728e86fe40399e944",
+    "validation_priority/manifest.json": "05ce995a85b28b0680f1f105c2158462fce1f34ff310319a865820865cbcc4ff"
+  },
+  "frozen_sha256": "1db1dc63c320b503ab9cd094d74455d18486bb0757eae265eeb4319f86319ed3"
+}

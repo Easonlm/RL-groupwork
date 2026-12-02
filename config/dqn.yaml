@@ -1,0 +1,21 @@
+learning_rate: 0.0003
+buffer_size: 100000
+batch_size: 128
+learning_starts: 5000
+gamma: 1.0
+train_freq: 4
+gradient_steps: 1
+target_update_interval: 2000
+exploration_initial_eps: 1.0
+exploration_final_eps: 0.05
+exploration_fraction: 0.3
+max_grad_norm: 10
+hidden_sizes: [128, 128]
+total_timesteps: 500000
+device: cpu
+log_every: 1000
+comparison_modes:
+  smoke: {steps: 4096, eval_every: 2048, validation_per_load: 1, learning_starts: 512}
+  quick: {steps: 51200, eval_every: 10240, validation_per_load: 4}
+  full: {steps: 501760, eval_every: 10240, validation_per_load: 4}
+heldout_seed: 9628

@@ -1,0 +1,507 @@
+{
+  "generator_version": 1,
+  "split": "generalization",
+  "nodes": [
+    {
+      "node_id": 0,
+      "cpu": 8,
+      "memory": 16,
+      "speed": 1.0
+    },
+    {
+      "node_id": 1,
+      "cpu": 16,
+      "memory": 32,
+      "speed": 1.5
+    },
+    {
+      "node_id": 2,
+      "cpu": 32,
+      "memory": 64,
+      "speed": 2.0
+    },
+    {
+      "node_id": 3,
+      "cpu": 16,
+      "memory": 64,
+      "speed": 1.2
+    }
+  ],
+  "workload": {
+    "task_count": 200,
+    "short_fraction": 0.7,
+    "short_work": [
+      5,
+      20
+    ],
+    "long_work": [
+      40,
+      100
+    ],
+    "cpu_choices": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "memory_choices": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "estimation_error": 0.15,
+    "loads": {
+      "low": 0.25,
+      "medium": 0.6,
+      "high": 1.05,
+      "burst": 0.65
+    },
+    "burst_period": 60,
+    "burst_length": 15,
+    "burst_peak": 2.8
+  },
+  "capacity": 0.6245595012198427,
+  "split_options": {
+    "seed": 8404,
+    "per_load": 20
+  },
+  "scenarios": {
+    "unseen_intensity": {
+      "base": "medium",
+      "intensity": 0.8
+    },
+    "long_heavy": {
+      "base": "medium",
+      "short_fraction": 0.45
+    },
+    "noisy_estimate": {
+      "base": "medium",
+      "estimation_error": 0.5
+    }
+  },
+  "sequences": [
+    {
+      "sequence_id": "generalization-unseen_intensity-00",
+      "load": "unseen_intensity",
+      "seed": 13525216356832097864,
+      "file": "generalization-unseen_intensity-00.csv",
+      "sha256": "8cb092abc133de44b76aa37d050d51d21ab950bffec9d08093d2cf91bf17d2ef"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-01",
+      "load": "unseen_intensity",
+      "seed": 17097386252905767390,
+      "file": "generalization-unseen_intensity-01.csv",
+      "sha256": "438ad4cc422c777eeabda854a4c824a68a3454ca91daa3b50c9005062e67f1e0"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-02",
+      "load": "unseen_intensity",
+      "seed": 13626008660095469482,
+      "file": "generalization-unseen_intensity-02.csv",
+      "sha256": "123b23d539e2acd6fbf21dc9183ae517d81b6182e292b312a6e71975f1da7b7d"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-03",
+      "load": "unseen_intensity",
+      "seed": 935699614292005497,
+      "file": "generalization-unseen_intensity-03.csv",
+      "sha256": "8c2c50583de7c730286ce15fb28e3492726442d80f3daf19e28601a3e6570214"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-04",
+      "load": "unseen_intensity",
+      "seed": 11675766350255143353,
+      "file": "generalization-unseen_intensity-04.csv",
+      "sha256": "be070d6b10f80f9bee9b1e3de31d0a3b88105b561ed6212d9db1f31846141612"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-05",
+      "load": "unseen_intensity",
+      "seed": 2276457444391544273,
+      "file": "generalization-unseen_intensity-05.csv",
+      "sha256": "e5108d38436508af686e11b43b60820656980d9be89df13744cc9303bc2f071b"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-06",
+      "load": "unseen_intensity",
+      "seed": 8390603695210849828,
+      "file": "generalization-unseen_intensity-06.csv",
+      "sha256": "4507001311c8139cd040635af97123f61a625a8198ea9d1cb381f4252df0e845"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-07",
+      "load": "unseen_intensity",
+      "seed": 6227958780518991371,
+      "file": "generalization-unseen_intensity-07.csv",
+      "sha256": "1aea51bab3dd3df470588894659583eca64299faf5114e9189f5b590d6555ce4"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-08",
+      "load": "unseen_intensity",
+      "seed": 17115734735716861249,
+      "file": "generalization-unseen_intensity-08.csv",
+      "sha256": "72a0918937a0862000cb3cbec8c78fe75ffa74754f5b22ff9fc11438e78d7861"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-09",
+      "load": "unseen_intensity",
+      "seed": 3480053515803644394,
+      "file": "generalization-unseen_intensity-09.csv",
+      "sha256": "53f75af643568c903bd45b07878a4923378bea0110de9aa146135a7ae8f6d309"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-10",
+      "load": "unseen_intensity",
+      "seed": 5128121337097360147,
+      "file": "generalization-unseen_intensity-10.csv",
+      "sha256": "2a276adc3fd7562889eaa967e1c0401fbc4f0864c6ebc001da1290b41cc7f86c"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-11",
+      "load": "unseen_intensity",
+      "seed": 6065662176268765604,
+      "file": "generalization-unseen_intensity-11.csv",
+      "sha256": "d49080b05e540ebfc94f158483bef6b57fbeb3a7da480447edcf7d4d98f66fd2"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-12",
+      "load": "unseen_intensity",
+      "seed": 1899448285308054852,
+      "file": "generalization-unseen_intensity-12.csv",
+      "sha256": "b3e9a7f20d702ace9657c3aa708b4965e585149325a0724952b9f7f617905c7f"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-13",
+      "load": "unseen_intensity",
+      "seed": 17278666012656030182,
+      "file": "generalization-unseen_intensity-13.csv",
+      "sha256": "c1422150d57111dda5d87cab138d266451f1dc25cb16553daf0ad5cdd2f8f512"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-14",
+      "load": "unseen_intensity",
+      "seed": 5884769729053423079,
+      "file": "generalization-unseen_intensity-14.csv",
+      "sha256": "143cbf5149ef614bc2a9fc09db19cd36e0124788a6a1894d2c4ba2849cbbc4e3"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-15",
+      "load": "unseen_intensity",
+      "seed": 4992437413344482051,
+      "file": "generalization-unseen_intensity-15.csv",
+      "sha256": "98f242e2f2260d5e1c4d20092abb25484e570c4916e5eb0bfc764489d40593fc"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-16",
+      "load": "unseen_intensity",
+      "seed": 7759508609549956994,
+      "file": "generalization-unseen_intensity-16.csv",
+      "sha256": "a87683079a508bd751bae539dc4aa85432398c59ad3791ec79217c93889e12b4"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-17",
+      "load": "unseen_intensity",
+      "seed": 13250503984453851411,
+      "file": "generalization-unseen_intensity-17.csv",
+      "sha256": "b77da46194ec95a994981834dd12e9869245c8a4dea46d1e06f07a7a014fad71"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-18",
+      "load": "unseen_intensity",
+      "seed": 8758717301270884768,
+      "file": "generalization-unseen_intensity-18.csv",
+      "sha256": "5e478b9a8ad7c5d4c5f1a58fafc88fe3061d2890ea92b41333e9dbd1c2905815"
+    },
+    {
+      "sequence_id": "generalization-unseen_intensity-19",
+      "load": "unseen_intensity",
+      "seed": 4993397604568076149,
+      "file": "generalization-unseen_intensity-19.csv",
+      "sha256": "eb3689bf264e0dba82afa75a3a7bfa2200ada05c1394d64fbba2312d2f096090"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-00",
+      "load": "long_heavy",
+      "seed": 13974429009108152230,
+      "file": "generalization-long_heavy-00.csv",
+      "sha256": "8c9fb5c77a5f14d5cbc0d3b338bd0bf6db54ea6c26e1f5e52d62fc74165925a0"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-01",
+      "load": "long_heavy",
+      "seed": 5506200241288069156,
+      "file": "generalization-long_heavy-01.csv",
+      "sha256": "2cabab73845718fddb2e215dce3f84d251972e45bc9b5d2b6b0c7faa57b37d39"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-02",
+      "load": "long_heavy",
+      "seed": 4754296162448565848,
+      "file": "generalization-long_heavy-02.csv",
+      "sha256": "6d4da5440faf564aab3b587e60e796a52f8e42111a9bca4c9a0314f7d97b7282"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-03",
+      "load": "long_heavy",
+      "seed": 11369526707831151711,
+      "file": "generalization-long_heavy-03.csv",
+      "sha256": "6e28522fdf369b970e89e44ce6e39089204725ebc4a1fa04bd4f09865d1a01fb"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-04",
+      "load": "long_heavy",
+      "seed": 8575598686813657050,
+      "file": "generalization-long_heavy-04.csv",
+      "sha256": "ce7c283fcf125fe75c30f1184037f8f03c92833c1f3abcf69a72b8f4acb98c40"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-05",
+      "load": "long_heavy",
+      "seed": 5296413554065954193,
+      "file": "generalization-long_heavy-05.csv",
+      "sha256": "356447e97fac4e70109f3a54216b4d1c3a7de35dbf8c39299b838bf96ba3fb19"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-06",
+      "load": "long_heavy",
+      "seed": 4223455106520911892,
+      "file": "generalization-long_heavy-06.csv",
+      "sha256": "35f413cf71b27f76f0a6c46c0f1c492d6b4e86e3e3d5d4723aea6281eb34729f"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-07",
+      "load": "long_heavy",
+      "seed": 10841906714488684083,
+      "file": "generalization-long_heavy-07.csv",
+      "sha256": "8a927fadac89d221743d66c6e0f35e4cb900ab8cf29f7adced76df54caf1c55f"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-08",
+      "load": "long_heavy",
+      "seed": 4347909416490617502,
+      "file": "generalization-long_heavy-08.csv",
+      "sha256": "788490b7132f7f9dd45daae2600f0642ad5580d4289a214f45e1d10b6296a3ce"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-09",
+      "load": "long_heavy",
+      "seed": 14564993945716793677,
+      "file": "generalization-long_heavy-09.csv",
+      "sha256": "3b2e38216a0b281f466f8f2f8a817aac7ed19eab3f350feab37e714f8a7927aa"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-10",
+      "load": "long_heavy",
+      "seed": 707424018346927544,
+      "file": "generalization-long_heavy-10.csv",
+      "sha256": "c11786544509b63ae8ba9a68b85eda95af8c0def1d039fd045ad3102bd854c69"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-11",
+      "load": "long_heavy",
+      "seed": 14267215440006913065,
+      "file": "generalization-long_heavy-11.csv",
+      "sha256": "f57faf51d4232e01b3e65f60cc356b3fbf95cb61696b8fd3c03200c5acb8e671"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-12",
+      "load": "long_heavy",
+      "seed": 5303994470516558092,
+      "file": "generalization-long_heavy-12.csv",
+      "sha256": "29561d1b7131bddfefe42ac551a65730347ed243ffe8387a81675c1def8b9b5d"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-13",
+      "load": "long_heavy",
+      "seed": 3261316280653206381,
+      "file": "generalization-long_heavy-13.csv",
+      "sha256": "a038afee0f031d3fb3db6e8530a8fc60e5b80cbb45ae6ea0489616221f4d66ae"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-14",
+      "load": "long_heavy",
+      "seed": 18155066518230700600,
+      "file": "generalization-long_heavy-14.csv",
+      "sha256": "71b8124e142b159fd72c429521592b0826efbaf26183b014e3dd44b49ee7e6f6"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-15",
+      "load": "long_heavy",
+      "seed": 5748282725022283207,
+      "file": "generalization-long_heavy-15.csv",
+      "sha256": "3553fd4fa4834cfff319648db732dccdb043e986b24b44266714789d44e5c970"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-16",
+      "load": "long_heavy",
+      "seed": 13231173186394473304,
+      "file": "generalization-long_heavy-16.csv",
+      "sha256": "71806e781b6bed2b9d35e9e60127c901e6c085bb2a9ab7b098289b6f98653ae3"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-17",
+      "load": "long_heavy",
+      "seed": 15474761636102811092,
+      "file": "generalization-long_heavy-17.csv",
+      "sha256": "7812c778cc8589cda2c589c2cc53d67333eea476a883bd3df8139fcc7eee591a"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-18",
+      "load": "long_heavy",
+      "seed": 1828516991825908917,
+      "file": "generalization-long_heavy-18.csv",
+      "sha256": "c58a4a3397271dd0161149b334ed17c5150a57258a9c59e099cb54713de248b4"
+    },
+    {
+      "sequence_id": "generalization-long_heavy-19",
+      "load": "long_heavy",
+      "seed": 16649713964265292066,
+      "file": "generalization-long_heavy-19.csv",
+      "sha256": "195c5394972785156496844d41b7ea7133fec79cb72f53d8fe3a95b98a4bdf11"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-00",
+      "load": "noisy_estimate",
+      "seed": 13049136202989493736,
+      "file": "generalization-noisy_estimate-00.csv",
+      "sha256": "32a67f944f48fd9d7139395ad66492b0884d4fb954b84811308d6887782d93f3"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-01",
+      "load": "noisy_estimate",
+      "seed": 15009469590847444944,
+      "file": "generalization-noisy_estimate-01.csv",
+      "sha256": "843e415a162f604b791dcc198676bd0497a49a293a3d89e47068c4f8c7d2db52"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-02",
+      "load": "noisy_estimate",
+      "seed": 14953901234291823783,
+      "file": "generalization-noisy_estimate-02.csv",
+      "sha256": "2f25991cefb872b9313dac40c5293e66e6b7b855d886380da0e4b6faeb119229"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-03",
+      "load": "noisy_estimate",
+      "seed": 9956684888762632237,
+      "file": "generalization-noisy_estimate-03.csv",
+      "sha256": "213a728f40f32c05af1a492071c89d2b26a09b0c0ebdf755d1a7731220885f73"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-04",
+      "load": "noisy_estimate",
+      "seed": 17735901458078875876,
+      "file": "generalization-noisy_estimate-04.csv",
+      "sha256": "157dc39e52f06194b51f85d35a5a583ee632bf1d568b9c98c94a8c7a5119b211"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-05",
+      "load": "noisy_estimate",
+      "seed": 12605013343921573753,
+      "file": "generalization-noisy_estimate-05.csv",
+      "sha256": "eefd63e49c03aaafa1048d9ce02c3ed85f43c1653842641c474b1d9a3c5970fd"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-06",
+      "load": "noisy_estimate",
+      "seed": 17683315652956893810,
+      "file": "generalization-noisy_estimate-06.csv",
+      "sha256": "74aa7045dac98fa5535a8ae909e6b07895e04f8310f1b96f170f7a41121e5378"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-07",
+      "load": "noisy_estimate",
+      "seed": 8829942483615700468,
+      "file": "generalization-noisy_estimate-07.csv",
+      "sha256": "f994e1e632800fadb1706a8565dd7e62ed4df846d1df99cd0ed2a3682861bbfd"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-08",
+      "load": "noisy_estimate",
+      "seed": 13517672075741839449,
+      "file": "generalization-noisy_estimate-08.csv",
+      "sha256": "822c1b97143d96bb58cc0642cf78642585386b2f7dcd9ed688cf9d42f2c7b7cf"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-09",
+      "load": "noisy_estimate",
+      "seed": 3656430472366362792,
+      "file": "generalization-noisy_estimate-09.csv",
+      "sha256": "5cddfa69705a3c732d1db6ed5a2d886e8c2a3b822b4cb89a680bc24a265d08df"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-10",
+      "load": "noisy_estimate",
+      "seed": 6076292953505149739,
+      "file": "generalization-noisy_estimate-10.csv",
+      "sha256": "0ec6b3f57e4ac34d38ba9c99fae4b285ca4d1fb2ad4fd831c8b8dd45988fda65"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-11",
+      "load": "noisy_estimate",
+      "seed": 9205702861692644369,
+      "file": "generalization-noisy_estimate-11.csv",
+      "sha256": "0491a1ceb320d0184a178a75c6ac2185b476b264c21f01489a6144d0768249f0"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-12",
+      "load": "noisy_estimate",
+      "seed": 3774683235970840225,
+      "file": "generalization-noisy_estimate-12.csv",
+      "sha256": "ffa4067d6300aeea16e6e52ad4174b01b8585eb70dec31b288c3c13af5f97300"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-13",
+      "load": "noisy_estimate",
+      "seed": 8673470837251410931,
+      "file": "generalization-noisy_estimate-13.csv",
+      "sha256": "4199fb0f277ce53a6d0f84604fb1da1fa25e499ceab25510458be063e38d0d5a"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-14",
+      "load": "noisy_estimate",
+      "seed": 2146607746552174054,
+      "file": "generalization-noisy_estimate-14.csv",
+      "sha256": "61bebcf4b8ebbe35545c2823721566cfe6f9b417ce27811b5e2431a529033154"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-15",
+      "load": "noisy_estimate",
+      "seed": 18085296336461473198,
+      "file": "generalization-noisy_estimate-15.csv",
+      "sha256": "7909f0cc02ce6b57d17e5b080562e960490b1cddbc37e7eb64469e963752ed0a"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-16",
+      "load": "noisy_estimate",
+      "seed": 2924565722908979382,
+      "file": "generalization-noisy_estimate-16.csv",
+      "sha256": "ae366d04110b6a365d371a479a7fdf209566ab44b6e073974ceb80700ac57c7e"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-17",
+      "load": "noisy_estimate",
+      "seed": 2097267836395223378,
+      "file": "generalization-noisy_estimate-17.csv",
+      "sha256": "0cf319ad06ad0bad315d518fcba948e22ee9cdc940aaaebff6fd70852630b7b8"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-18",
+      "load": "noisy_estimate",
+      "seed": 10540637471511599420,
+      "file": "generalization-noisy_estimate-18.csv",
+      "sha256": "ace546a2a78700ed8b3da75896ca899d7ceccdde2b76b00020241170af6c8097"
+    },
+    {
+      "sequence_id": "generalization-noisy_estimate-19",
+      "load": "noisy_estimate",
+      "seed": 12558422204364255383,
+      "file": "generalization-noisy_estimate-19.csv",
+      "sha256": "ee3facd8033eab7a30e9903fa851577adfa5b0fc3765c0a26e5f2690ea844cab"
+    }
+  ]
+}

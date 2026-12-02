@@ -1,0 +1,147 @@
+{
+  "sampling_seed": 1201,
+  "per_split": 8,
+  "anchor_indices_in_source": [
+    60,
+    140
+  ],
+  "target_size_range": [
+    14,
+    18
+  ],
+  "prefix": "SJF",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "scipy_version": "1.15.3",
+  "heuristic_steps_per_instance": 900,
+  "time_limit_seconds_per_instance": 12.0,
+  "workers": 4,
+  "solver_python": "C:/T_download/APP_/Anaconda/Anaconda3/python.exe",
+  "experiment": {
+    "candidate_limit": 20,
+    "max_time": 4000,
+    "reward_scale": 20.0,
+    "aging_alpha": 0.05,
+    "normalization": {
+      "duration": 150,
+      "waiting": 400,
+      "backlog": 200
+    },
+    "workload": {
+      "task_count": 200,
+      "short_fraction": 0.7,
+      "short_work": [
+        5,
+        20
+      ],
+      "long_work": [
+        40,
+        100
+      ],
+      "cpu_choices": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "memory_choices": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "estimation_error": 0.15,
+      "loads": {
+        "low": 0.25,
+        "medium": 0.6,
+        "high": 1.05,
+        "burst": 0.65
+      },
+      "burst_period": 60,
+      "burst_length": 15,
+      "burst_peak": 2.8
+    },
+    "splits": {
+      "train": {
+        "seed": 5101,
+        "per_load": 24
+      },
+      "validation": {
+        "seed": 6202,
+        "per_load": 4
+      },
+      "validation_priority": {
+        "seed": 8517,
+        "per_load": 20
+      },
+      "test": {
+        "seed": 7303,
+        "per_load": 20
+      },
+      "generalization": {
+        "seed": 8404,
+        "per_load": 20
+      }
+    },
+    "generalization": {
+      "unseen_intensity": {
+        "base": "medium",
+        "intensity": 0.8
+      },
+      "long_heavy": {
+        "base": "medium",
+        "short_fraction": 0.45
+      },
+      "noisy_estimate": {
+        "base": "medium",
+        "estimation_error": 0.5
+      }
+    }
+  },
+  "nodes": [
+    {
+      "node_id": 0,
+      "cpu": 8,
+      "memory": 16,
+      "speed": 1.0
+    },
+    {
+      "node_id": 1,
+      "cpu": 16,
+      "memory": 32,
+      "speed": 1.5
+    },
+    {
+      "node_id": 2,
+      "cpu": 32,
+      "memory": 64,
+      "speed": 2.0
+    },
+    {
+      "node_id": 3,
+      "cpu": 16,
+      "memory": 64,
+      "speed": 1.2
+    }
+  ],
+  "data_manifest_sha256": {
+    "ppo81_hybrid_test": "4bd33f020fe99509e0462db8281ceb8af73a4d5cd173caf0077a7051598697db",
+    "ppo81_masked_test": "1b2424fdef49a89ce1b09510e63a0e066c25bc6c9793d9fedc2fd98fa4c51a42",
+    "ppo81_train384_test": "562e1c7335e27122816755d823876fd66ae0f6c722855e8038b0e4d311a87def",
+    "ppo81_wide_test": "b043e5f972eb58caf8fc149da22b5f143800568593f10cc6cd8c0d16eff95686"
+  },
+  "implementation_sha256": {
+    "experiments/high_load_oracle.py": "178877a89c0151f4d02279c1e8652eeafd8c0ccf1a9b9352edfac7af2913f4af",
+    "experiments/offline_milp.py": "65a6d7b5c8aafd06dc1b5d8498f310be480f698751efbdf06e9bd6f4ad22e615",
+    "experiments/offline_schedule_search.py": "ff7ce0fff3d73e91186ef69da04c115a95e9300a2038544b2adf87f0d5061326",
+    "scheduler/environment.py": "1073d3d37609fbac36333cfc9e14ca79855b0fb20d723ee4ee9aae528c16344e",
+    "scheduler/cluster.py": "30f8acaeb464c20b2d319ba93624c5ce6cbc09a97d36996c10394520a58f22db",
+    "scheduler/node.py": "56d4b24c0cd531b8a0f8bc7e5d46ee88fc7456ba168e82d36e8e2d848caf9b84",
+    "scheduler/task.py": "7e3a656092c2616102e3fd3c3a5db4caace781b4659087407b0c9198bbdbf2bd",
+    "experiments/metrics.py": "c59c8051585fa3db38b11cab1132d3787f892b6ced783a9dbe4e1fd0a07aac9d",
+    "algorithms/base.py": "c3831dc1d4592a6f85b1776c4e2180ccb5a2626a7e6c622468155c1f477ccdd2",
+    "algorithms/sjf.py": "f88d824b7bd2641cee04f2c24710cca847056a9819369ca65207d064102ac6e5",
+    "algorithms/aging.py": "4f9d2890c0ad355d3a8b3caa527c0dc6179cab73d8a91e87a24c94aed5d183aa"
+  }
+}

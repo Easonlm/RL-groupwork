@@ -1,0 +1,30 @@
+candidate_limit: 20
+max_time: 4000
+reward_scale: 20.0
+aging_alpha: 0.05
+normalization:
+  duration: 150
+  waiting: 400
+  backlog: 200
+workload:
+  task_count: 200
+  short_fraction: 0.7
+  short_work: [5, 20]
+  long_work: [40, 100]
+  cpu_choices: [1, 2, 4, 8, 16]
+  memory_choices: [2, 4, 8, 16, 32]
+  estimation_error: 0.15
+  loads: {low: 0.25, medium: 0.60, high: 1.05, burst: 0.65}
+  burst_period: 60
+  burst_length: 15
+  burst_peak: 2.8
+splits:
+  train: {seed: 5101, per_load: 24}
+  validation: {seed: 6202, per_load: 4}
+  validation_priority: {seed: 8517, per_load: 20}
+  test: {seed: 7303, per_load: 20}
+  generalization: {seed: 8404, per_load: 20}
+generalization:
+  unseen_intensity: {base: medium, intensity: 0.8}
+  long_heavy: {base: medium, short_fraction: 0.45}
+  noisy_estimate: {base: medium, estimation_error: 0.50}

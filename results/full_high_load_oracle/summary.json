@@ -1,0 +1,161 @@
+{
+  "sequences": 32,
+  "jobs": 6400,
+  "selected_online_policy": "LookaheadWait",
+  "best_online": "LookaheadWait",
+  "offline_mean_turnaround_bounds": [
+    20.7875,
+    31.45625
+  ],
+  "point_estimates": {
+    "SJF": {
+      "mean_turnaround": 34.905,
+      "p95_wait": 98.72968749999984,
+      "long_p95_wait": 184.70781249999996,
+      "mean_wait": 16.271562499999998,
+      "completion_rate": 1.0,
+      "active_wait_ratio": 0.0,
+      "policy_us": 10.517779846396962
+    },
+    "AgeFastest": {
+      "mean_turnaround": 34.406093750000004,
+      "p95_wait": 91.57656249999984,
+      "long_p95_wait": 183.87656249999998,
+      "mean_wait": 15.76109375,
+      "completion_rate": 1.0,
+      "active_wait_ratio": 0.0,
+      "policy_us": 11.219667825491857
+    },
+    "LookaheadWait": {
+      "mean_turnaround": 32.4078125,
+      "p95_wait": 73.50937499999989,
+      "long_p95_wait": 148.46406249999995,
+      "mean_wait": 13.8090625,
+      "completion_rate": 1.0,
+      "active_wait_ratio": 0.09297179329188304,
+      "policy_us": 809.1112049468682
+    },
+    "Offline": {
+      "mean_turnaround": 31.456249999999997,
+      "p95_wait": 69.76718749999989,
+      "long_p95_wait": 147.58593749999994,
+      "mean_wait": 12.9628125,
+      "completion_rate": 1.0,
+      "active_wait_ratio": 0.09397719094817861,
+      "policy_us": 1.4182238956078432
+    }
+  },
+  "comparisons": {
+    "SJF": {
+      "offline_improvement_pct": [
+        9.88038962899298,
+        40.44549491476865
+      ],
+      "instances_support_10_pct": 13,
+      "instances_rule_out_10_pct": 0,
+      "early_online_vs_baseline": {
+        "mean_turnaround": {
+          "difference": -2.4971875000000003,
+          "change_pct": -7.154240080217734,
+          "paired_95_ci": [
+            -3.211890625,
+            -1.8517070312500004
+          ],
+          "wins": 29
+        },
+        "p95_wait": {
+          "difference": -25.220312499999956,
+          "change_pct": -25.54481143273141,
+          "paired_95_ci": [
+            -32.71097656249993,
+            -17.923203124999954
+          ],
+          "wins": 29
+        },
+        "long_p95_wait": {
+          "difference": -36.243750000000006,
+          "change_pct": -19.622207371439696,
+          "paired_95_ci": [
+            -48.13296875,
+            -24.7608984375
+          ],
+          "wins": 27
+        }
+      }
+    },
+    "AgeFastest": {
+      "offline_improvement_pct": [
+        8.573608417840228,
+        39.581923623631354
+      ],
+      "instances_support_10_pct": 12,
+      "instances_rule_out_10_pct": 0,
+      "early_online_vs_baseline": {
+        "mean_turnaround": {
+          "difference": -1.9982812500000005,
+          "change_pct": -5.807928283053058,
+          "paired_95_ci": [
+            -2.6303242187500007,
+            -1.3929531250000011
+          ],
+          "wins": 27
+        },
+        "p95_wait": {
+          "difference": -18.067187499999957,
+          "change_pct": -19.729051852104615,
+          "paired_95_ci": [
+            -25.906953124999937,
+            -10.27499999999998
+          ],
+          "wins": 25
+        },
+        "long_p95_wait": {
+          "difference": -35.41250000000001,
+          "change_pct": -19.258843823556912,
+          "paired_95_ci": [
+            -45.7141015625,
+            -25.743203125000015
+          ],
+          "wins": 29
+        }
+      }
+    },
+    "LookaheadWait": {
+      "offline_improvement_pct": [
+        2.9362132973337784,
+        35.85651607926329
+      ],
+      "instances_support_10_pct": 0,
+      "instances_rule_out_10_pct": 0,
+      "early_online_vs_baseline": {
+        "mean_turnaround": {
+          "difference": 0.0,
+          "change_pct": 0.0,
+          "paired_95_ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0
+        },
+        "p95_wait": {
+          "difference": 0.0,
+          "change_pct": 0.0,
+          "paired_95_ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0
+        },
+        "long_p95_wait": {
+          "difference": 0.0,
+          "change_pct": 0.0,
+          "paired_95_ci": [
+            0.0,
+            0.0
+          ],
+          "wins": 0
+        }
+      }
+    }
+  }
+}

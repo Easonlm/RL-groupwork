@@ -1,0 +1,208 @@
+{
+  "cases": [
+    {
+      "label": "PPO-Age-ETA1",
+      "role": "primary",
+      "task_order": "age_subtraction",
+      "task_score": "estimated_duration - 0.05 * waiting",
+      "age_weight": 0.05,
+      "eta_slack": 1
+    },
+    {
+      "label": "PPO-Top1-ETA1",
+      "role": "comparison",
+      "task_order": "shortest",
+      "task_score": "estimated_duration",
+      "eta_slack": 1
+    }
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "baselines": [
+    "SJF",
+    "Aging"
+  ],
+  "primary_load": "high",
+  "secondary_load": "overall",
+  "metrics": [
+    "completion_rate",
+    "short_mean_wait",
+    "p95_wait",
+    "mean_turnaround"
+  ],
+  "protocol": "paired by sequence; average three seeds per sequence; bootstrap sequence differences",
+  "bootstrap": {
+    "seed": 20261,
+    "resamples": 10000
+  },
+  "split": "ppo81_hybrid_test",
+  "split_options": {
+    "seed": 10739,
+    "per_load": 20
+  },
+  "experiment": {
+    "candidate_limit": 20,
+    "max_time": 4000,
+    "reward_scale": 20.0,
+    "aging_alpha": 0.05,
+    "normalization": {
+      "duration": 150,
+      "waiting": 400,
+      "backlog": 200
+    },
+    "workload": {
+      "task_count": 200,
+      "short_fraction": 0.7,
+      "short_work": [
+        5,
+        20
+      ],
+      "long_work": [
+        40,
+        100
+      ],
+      "cpu_choices": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "memory_choices": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "estimation_error": 0.15,
+      "loads": {
+        "low": 0.25,
+        "medium": 0.6,
+        "high": 1.05,
+        "burst": 0.65
+      },
+      "burst_period": 60,
+      "burst_length": 15,
+      "burst_peak": 2.8
+    },
+    "splits": {
+      "train": {
+        "seed": 5101,
+        "per_load": 24
+      },
+      "validation": {
+        "seed": 6202,
+        "per_load": 4
+      },
+      "validation_priority": {
+        "seed": 8517,
+        "per_load": 20
+      },
+      "test": {
+        "seed": 7303,
+        "per_load": 20
+      },
+      "generalization": {
+        "seed": 8404,
+        "per_load": 20
+      }
+    },
+    "generalization": {
+      "unseen_intensity": {
+        "base": "medium",
+        "intensity": 0.8
+      },
+      "long_heavy": {
+        "base": "medium",
+        "short_fraction": 0.45
+      },
+      "noisy_estimate": {
+        "base": "medium",
+        "estimation_error": 0.5
+      }
+    }
+  },
+  "nodes": [
+    {
+      "node_id": 0,
+      "cpu": 8,
+      "memory": 16,
+      "speed": 1.0
+    },
+    {
+      "node_id": 1,
+      "cpu": 16,
+      "memory": 32,
+      "speed": 1.5
+    },
+    {
+      "node_id": 2,
+      "cpu": 32,
+      "memory": 64,
+      "speed": 2.0
+    },
+    {
+      "node_id": 3,
+      "cpu": 16,
+      "memory": 64,
+      "speed": 1.2
+    }
+  ],
+  "source_sha256": {
+    "experiments/ppo81_hybrid.py": "a6a20258c2446917db5e716e565d49de32a7f22d9af357ac200e36d6e9556b26",
+    "experiments/validate_nodes.py": "3d674c23eee6cbe3018494d9c8eabbd3b08e9a3bc636909ff548f26fb3ac4db0",
+    "experiments/validate_runtime.py": "8ca1c9c9b917891e6e52189efa31a9859d3529763e9623c6b85ba9d35b3db6a0",
+    "experiments/evaluate.py": "6c7f73a1948104491614e1b622c4d6a114ec50ae48be47bed9db497080d67272",
+    "experiments/metrics.py": "c59c8051585fa3db38b11cab1132d3787f892b6ced783a9dbe4e1fd0a07aac9d",
+    "experiments/generate_data.py": "801a19f32c938bdd6de603a0e5e9be1504547d734582400c34bf18c301124d97",
+    "experiments/common.py": "e87278105387c11f613950a9521324974e86ca680620a424e3e149e41a2ca539",
+    "algorithms/base.py": "c3831dc1d4592a6f85b1776c4e2180ccb5a2626a7e6c622468155c1f477ccdd2",
+    "algorithms/aging.py": "4f9d2890c0ad355d3a8b3caa527c0dc6179cab73d8a91e87a24c94aed5d183aa",
+    "algorithms/sjf.py": "f88d824b7bd2641cee04f2c24710cca847056a9819369ca65207d064102ac6e5",
+    "algorithms/ppo.py": "e133b5fca13339c9e84b59260949d6e604eb8f59a8e25b9f8831afb2eb67eeb7",
+    "scheduler/environment.py": "1073d3d37609fbac36333cfc9e14ca79855b0fb20d723ee4ee9aae528c16344e",
+    "scheduler/observation.py": "bb6832db2b509a779281b80662527f20ba9aaebeabcba534bdb8a82ff1d6e6ef",
+    "scheduler/cluster.py": "30f8acaeb464c20b2d319ba93624c5ce6cbc09a97d36996c10394520a58f22db",
+    "scheduler/generator.py": "bdbcdbe955f631e4c52dd6d68c29e4543f086c6e3248db4c74c33393f6bc5b60",
+    "scheduler/node.py": "56d4b24c0cd531b8a0f8bc7e5d46ee88fc7456ba168e82d36e8e2d848caf9b84",
+    "scheduler/task.py": "7e3a656092c2616102e3fd3c3a5db4caace781b4659087407b0c9198bbdbf2bd"
+  },
+  "entries": [
+    {
+      "candidate": "ppo81",
+      "seed": 42,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_backlog_seed42\\best_model.zip",
+      "sha256": "0cbb33a02dc12ea3eafaa971cfbbf15f244d1c60b48c638ba27ec597c38bbbb4",
+      "metadata_sha256": "b02893574fe0135be3d13749a84e6dddb47df181fbd6d7f4df51ed1d0a20e84f"
+    },
+    {
+      "candidate": "ppo81",
+      "seed": 43,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_backlog_seed43\\best_model.zip",
+      "sha256": "5ecf90c8ac241e7a49cf7faee6c140f57180e64f3ffd57c658bfb3966192c4cc",
+      "metadata_sha256": "5a371003ce7ae2680beea0dfa0d5b178b1fc37e80b7116eac9dec417f22110d5"
+    },
+    {
+      "candidate": "ppo81",
+      "seed": 44,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_backlog_seed44\\best_model.zip",
+      "sha256": "3090b6752cef569722bd46dda7a4218385df500f114291861780d81aed941e7a",
+      "metadata_sha256": "ff79dec9a54d27b49ca30f563558afd81e2e82a58137e557d24f176f30ca2628"
+    }
+  ],
+  "ppo_plan_path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\frozen.json",
+  "ppo_plan_sha256": "d3daf9d6399f52781afd1bf35a39ccefe22343dc18831a3d2577ec886202aaf9",
+  "earlier_manifests": {
+    "dqn_test": "4afc9e69d8774c0453c2e3f85b2fab90ce4d9bec98d459aa7a226c4a9d0ba2b5",
+    "generalization": "c165ee5be3ace3e272d0fe3c168484ec0ada2035557c7020aa27d015f34e144a",
+    "test": "dee8f8d71c83836b8c8a487f11177e1384e2672e63feadbe0f4999eaa11e143e",
+    "train": "2a88b6060c066998a6dd12766640f78740ed9e685e34811efcda7b018333adf5",
+    "validation": "fdaaab9637c02ae0fbffee340612b4e8c1c9d3209ee8e06728e86fe40399e944",
+    "validation_priority": "05ce995a85b28b0680f1f105c2158462fce1f34ff310319a865820865cbcc4ff"
+  },
+  "frozen_sha256": "a57dbd63073a27e831c4b329d0040b5647d021e24dba6355fa329d0608fe26fc"
+}

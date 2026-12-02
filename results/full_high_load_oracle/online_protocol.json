@@ -1,0 +1,130 @@
+{
+  "previous": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\high_load_oracle_bounded\\instances.csv",
+  "previous_sha256": "6481d14cc5c542fb9233bdcd65684c8bf1af7ce67f5da70b1e55ce2a5f98bf7a",
+  "splits": {
+    "ppo81_hybrid_test": "4bd33f020fe99509e0462db8281ceb8af73a4d5cd173caf0077a7051598697db",
+    "ppo81_masked_test": "1b2424fdef49a89ce1b09510e63a0e066c25bc6c9793d9fedc2fd98fa4c51a42",
+    "ppo81_train384_test": "562e1c7335e27122816755d823876fd66ae0f6c722855e8038b0e4d311a87def",
+    "ppo81_wide_test": "b043e5f972eb58caf8fc149da22b5f143800568593f10cc6cd8c0d16eff95686"
+  },
+  "experiment": {
+    "candidate_limit": 20,
+    "max_time": 4000,
+    "reward_scale": 20.0,
+    "aging_alpha": 0.05,
+    "normalization": {
+      "duration": 150,
+      "waiting": 400,
+      "backlog": 200
+    },
+    "workload": {
+      "task_count": 200,
+      "short_fraction": 0.7,
+      "short_work": [
+        5,
+        20
+      ],
+      "long_work": [
+        40,
+        100
+      ],
+      "cpu_choices": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "memory_choices": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "estimation_error": 0.15,
+      "loads": {
+        "low": 0.25,
+        "medium": 0.6,
+        "high": 1.05,
+        "burst": 0.65
+      },
+      "burst_period": 60,
+      "burst_length": 15,
+      "burst_peak": 2.8
+    },
+    "splits": {
+      "train": {
+        "seed": 5101,
+        "per_load": 24
+      },
+      "validation": {
+        "seed": 6202,
+        "per_load": 4
+      },
+      "validation_priority": {
+        "seed": 8517,
+        "per_load": 20
+      },
+      "test": {
+        "seed": 7303,
+        "per_load": 20
+      },
+      "generalization": {
+        "seed": 8404,
+        "per_load": 20
+      }
+    },
+    "generalization": {
+      "unseen_intensity": {
+        "base": "medium",
+        "intensity": 0.8
+      },
+      "long_heavy": {
+        "base": "medium",
+        "short_fraction": 0.45
+      },
+      "noisy_estimate": {
+        "base": "medium",
+        "estimation_error": 0.5
+      }
+    }
+  },
+  "nodes": [
+    {
+      "node_id": 0,
+      "cpu": 8,
+      "memory": 16,
+      "speed": 1.0
+    },
+    {
+      "node_id": 1,
+      "cpu": 16,
+      "memory": 32,
+      "speed": 1.5
+    },
+    {
+      "node_id": 2,
+      "cpu": 32,
+      "memory": 64,
+      "speed": 2.0
+    },
+    {
+      "node_id": 3,
+      "cpu": 16,
+      "memory": 64,
+      "speed": 1.2
+    }
+  ],
+  "sources": {
+    "experiments/full_trajectory_oracle.py": "e528eb03db48382ee1e66c440eb0ec350f78d7e5ec18de3cd49b2af621bb6631",
+    "experiments/early_dispatch.py": "7b80456c71abad87359a76b17893e27a56b1aaa67d6e3dcd572852f040f00ef5",
+    "experiments/high_load_oracle.py": "208e75ae990e244d301095596fba9d5a9529fc83f35e6aa7dce7f547bb56442e",
+    "scheduler/environment.py": "1073d3d37609fbac36333cfc9e14ca79855b0fb20d723ee4ee9aae528c16344e",
+    "scheduler/cluster.py": "30f8acaeb464c20b2d319ba93624c5ce6cbc09a97d36996c10394520a58f22db",
+    "scheduler/observation.py": "bb6832db2b509a779281b80662527f20ba9aaebeabcba534bdb8a82ff1d6e6ef",
+    "algorithms/base.py": "c3831dc1d4592a6f85b1776c4e2180ccb5a2626a7e6c622468155c1f477ccdd2",
+    "algorithms/sjf.py": "f88d824b7bd2641cee04f2c24710cca847056a9819369ca65207d064102ac6e5",
+    "experiments/metrics.py": "c59c8051585fa3db38b11cab1132d3787f892b6ced783a9dbe4e1fd0a07aac9d"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "mode": "full",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "training_config": {
+    "learning_rate": 0.0003,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "hidden_sizes": [
+      128,
+      128
+    ],
+    "total_timesteps": 500000,
+    "device": "cpu",
+    "torch_threads": 1,
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "eval_every": 10240,
+    "checkpoint_every": 50000,
+    "steps": 501760,
+    "validation_per_load": 4
+  },
+  "action_mask": {
+    "label": "PPO-Age-ETA1",
+    "role": "primary",
+    "task_order": "age_subtraction",
+    "task_score": "estimated_duration - 0.05 * waiting",
+    "age_weight": 0.05,
+    "eta_slack": 1
+  },
+  "selection": [
+    "overall_unfinished_ratio",
+    "high_p95_wait",
+    "high_short_mean_wait",
+    "high_mean_turnaround"
+  ],
+  "manifests": {
+    "train": "2a88b6060c066998a6dd12766640f78740ed9e685e34811efcda7b018333adf5",
+    "validation": "fdaaab9637c02ae0fbffee340612b4e8c1c9d3209ee8e06728e86fe40399e944"
+  },
+  "source_sha256": {
+    "experiments/train_ppo81_masked.py": "79c788db32649ac4e1279549582af897e8e53fb1e3fab777e9c7f52f486687eb",
+    "experiments/train.py": "7f3a36237f1eb1f3d725f8ea81e00e2f9a710f9ccb74379512d0ae1e500ed738",
+    "experiments/validation.py": "6c9235e722502fc2fdb7582b6a0ec2f0abe362fa96c40cbb5b2faa70ad7e8ee7"
+  }
+}

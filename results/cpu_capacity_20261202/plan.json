@@ -1,0 +1,325 @@
+{
+  "capacities": {
+    "72": {
+      "scale": 1,
+      "nodes": [
+        {
+          "node_id": 0,
+          "cpu": 8,
+          "memory": 16,
+          "speed": 1.0
+        },
+        {
+          "node_id": 1,
+          "cpu": 16,
+          "memory": 32,
+          "speed": 1.5
+        },
+        {
+          "node_id": 2,
+          "cpu": 32,
+          "memory": 64,
+          "speed": 2.0
+        },
+        {
+          "node_id": 3,
+          "cpu": 16,
+          "memory": 64,
+          "speed": 1.2
+        }
+      ],
+      "estimated_capacity": 0.6245595012198427
+    },
+    "108": {
+      "scale": 1.5,
+      "nodes": [
+        {
+          "node_id": 0,
+          "cpu": 12,
+          "memory": 16,
+          "speed": 1.0
+        },
+        {
+          "node_id": 1,
+          "cpu": 24,
+          "memory": 32,
+          "speed": 1.5
+        },
+        {
+          "node_id": 2,
+          "cpu": 48,
+          "memory": 64,
+          "speed": 2.0
+        },
+        {
+          "node_id": 3,
+          "cpu": 24,
+          "memory": 64,
+          "speed": 1.2
+        }
+      ],
+      "estimated_capacity": 0.7286527514231499
+    },
+    "144": {
+      "scale": 2,
+      "nodes": [
+        {
+          "node_id": 0,
+          "cpu": 16,
+          "memory": 16,
+          "speed": 1.0
+        },
+        {
+          "node_id": 1,
+          "cpu": 32,
+          "memory": 32,
+          "speed": 1.5
+        },
+        {
+          "node_id": 2,
+          "cpu": 64,
+          "memory": 64,
+          "speed": 2.0
+        },
+        {
+          "node_id": 3,
+          "cpu": 32,
+          "memory": 64,
+          "speed": 1.2
+        }
+      ],
+      "estimated_capacity": 0.7286527514231499
+    }
+  },
+  "widths": [
+    128,
+    256
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "experiment": {
+    "candidate_limit": 20,
+    "max_time": 4000,
+    "reward_scale": 20.0,
+    "aging_alpha": 0.05,
+    "normalization": {
+      "duration": 150,
+      "waiting": 400,
+      "backlog": 200
+    },
+    "workload": {
+      "task_count": 200,
+      "short_fraction": 0.7,
+      "short_work": [
+        5,
+        20
+      ],
+      "long_work": [
+        40,
+        100
+      ],
+      "cpu_choices": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "memory_choices": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "estimation_error": 0.15,
+      "loads": {
+        "low": 0.25,
+        "medium": 0.6,
+        "high": 1.05,
+        "burst": 0.65
+      },
+      "burst_period": 60,
+      "burst_length": 15,
+      "burst_peak": 2.8
+    },
+    "splits": {
+      "train": {
+        "seed": 5101,
+        "per_load": 24
+      },
+      "validation": {
+        "seed": 6202,
+        "per_load": 4
+      },
+      "validation_priority": {
+        "seed": 8517,
+        "per_load": 20
+      },
+      "test": {
+        "seed": 7303,
+        "per_load": 20
+      },
+      "generalization": {
+        "seed": 8404,
+        "per_load": 20
+      }
+    },
+    "generalization": {
+      "unseen_intensity": {
+        "base": "medium",
+        "intensity": 0.8
+      },
+      "long_heavy": {
+        "base": "medium",
+        "short_fraction": 0.45
+      },
+      "noisy_estimate": {
+        "base": "medium",
+        "estimation_error": 0.5
+      }
+    }
+  },
+  "source_models": {
+    "128": {
+      "42": {
+        "path": "results/dqn_full/models/full_backlog_seed42/best_model.zip",
+        "sha256": "0cbb33a02dc12ea3eafaa971cfbbf15f244d1c60b48c638ba27ec597c38bbbb4",
+        "best_step": 122880,
+        "parameter_counts": {
+          "actor": 42577,
+          "critic": 32257,
+          "total": 74834
+        }
+      },
+      "43": {
+        "path": "results/dqn_full/models/full_backlog_seed43/best_model.zip",
+        "sha256": "5ecf90c8ac241e7a49cf7faee6c140f57180e64f3ffd57c658bfb3966192c4cc",
+        "best_step": 399360,
+        "parameter_counts": {
+          "actor": 42577,
+          "critic": 32257,
+          "total": 74834
+        }
+      },
+      "44": {
+        "path": "results/dqn_full/models/full_backlog_seed44/best_model.zip",
+        "sha256": "3090b6752cef569722bd46dda7a4218385df500f114291861780d81aed941e7a",
+        "best_step": 92160,
+        "parameter_counts": {
+          "actor": 42577,
+          "critic": 32257,
+          "total": 74834
+        }
+      }
+    },
+    "256": {
+      "42": {
+        "path": "results/ppo81_wide/models/full_backlog_seed42/best_model.zip",
+        "sha256": "ce3812d0fd2ea70f917b4e12bb0a450bf3d2b8853b72486b73151947e262aa16",
+        "best_step": 194560,
+        "parameter_counts": {
+          "actor": 117841,
+          "critic": 97281,
+          "total": 215122
+        }
+      },
+      "43": {
+        "path": "results/ppo81_wide/models/full_backlog_seed43/best_model.zip",
+        "sha256": "edf588fbd5b452c842cd0ef7b878659b5eb67b88302ea849908014931c778dfc",
+        "best_step": 296960,
+        "parameter_counts": {
+          "actor": 117841,
+          "critic": 97281,
+          "total": 215122
+        }
+      },
+      "44": {
+        "path": "results/ppo81_wide/models/full_backlog_seed44/best_model.zip",
+        "sha256": "c9423246ea6249acd3ddb1e6220ce24b4e9c12d58e479b8f14b845172098a935",
+        "best_step": 378880,
+        "parameter_counts": {
+          "actor": 117841,
+          "critic": 97281,
+          "total": 215122
+        }
+      }
+    }
+  },
+  "historical_plan_sha256": "60ea255ed57e130927169d8d6211d98d74549253ff435be6ce30bdad581b468a",
+  "source_code_sha256": "9156265084d8a5217350bf5600d3111733d07fca246ea19929a0a68e5e3eeef7",
+  "training_manifests": {
+    "train": "2a88b6060c066998a6dd12766640f78740ed9e685e34811efcda7b018333adf5",
+    "validation": "fdaaab9637c02ae0fbffee340612b4e8c1c9d3209ee8e06728e86fe40399e944"
+  },
+  "original_training_config": {
+    "learning_rate": 0.0003,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5,
+    "hidden_sizes": [
+      256,
+      256
+    ],
+    "total_timesteps": 500000,
+    "device": "cpu",
+    "torch_threads": 1,
+    "training_seeds": [
+      42,
+      43,
+      44
+    ],
+    "eval_every": 10240,
+    "checkpoint_every": 50000,
+    "steps": 501760,
+    "validation_per_load": 4
+  },
+  "extra_steps": 30720,
+  "validation_steps": [
+    0,
+    10240,
+    20480,
+    30720
+  ],
+  "selection": [
+    "unfinished_ratio",
+    "cost_per_task",
+    "earliest_step"
+  ],
+  "training": "continue from selected historical checkpoint, including optimizer state",
+  "inference": "deterministic PPO-81 with original resource mask and wait action",
+  "test_split": "cpu_capacity_test",
+  "test_options": {
+    "seed": 18181,
+    "per_load": 20
+  },
+  "test_load_calibration_cpu": 72,
+  "primary_load": "high",
+  "primary_metrics": [
+    "mean_turnaround",
+    "p95_wait"
+  ],
+  "bootstrap": {
+    "seed": 20261,
+    "resamples": 10000,
+    "stratified_by_load": true
+  },
+  "python": "3.11.9",
+  "versions": {
+    "torch": "2.7.1+cpu",
+    "stable-baselines3": "2.7.0",
+    "sb3-contrib": "2.7.0",
+    "gymnasium": "1.2.0",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3"
+  }
+}

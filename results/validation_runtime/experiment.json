@@ -1,0 +1,139 @@
+{
+  "data": "data\\validation_priority",
+  "data_manifest_sha256": "05ce995a85b28b0680f1f105c2158462fce1f34ff310319a865820865cbcc4ff",
+  "models": [
+    {
+      "seed": 42,
+      "path": "models\\full_backlog_seed42\\best_model.zip",
+      "sha256": "0aef08ba7bdae6449c7c321c251b23ad761b844c948fae98bbadeb2f15c8af57"
+    },
+    {
+      "seed": 43,
+      "path": "models\\full_backlog_seed43\\best_model.zip",
+      "sha256": "3a9603c220e57bf980bfb595d99efa0db1bb2de3684cc41140c445215ad5f54c"
+    },
+    {
+      "seed": 44,
+      "path": "models\\full_backlog_seed44\\best_model.zip",
+      "sha256": "9ea114e4f17f0e48bb21f8ba6fadb92b1e121436fe2be8bc709e9404dff11d50"
+    }
+  ],
+  "window": 40,
+  "estimated_long_threshold": 30,
+  "policies": [
+    {
+      "strategy": "PPO-Top1-W40",
+      "eta_slack": null,
+      "long_only": false
+    },
+    {
+      "strategy": "PPO-ETA0-W40",
+      "eta_slack": 0,
+      "long_only": false
+    },
+    {
+      "strategy": "PPO-ETA1-W40",
+      "eta_slack": 1,
+      "long_only": false
+    },
+    {
+      "strategy": "PPO-ETA2-W40",
+      "eta_slack": 2,
+      "long_only": false
+    },
+    {
+      "strategy": "PPO-LongETA0-W40",
+      "eta_slack": 0,
+      "long_only": true
+    }
+  ],
+  "source_sha256": {
+    "results\\validation_selection\\episode_metrics.csv": "aad54006eb88c5ea5fee8da95504b61dd6cc996257e7d95482c425cd56ef02c3",
+    "results\\validation_selection\\experiment.json": "fe194a397a7e2695355817f0e1afa90373a561272f1ed4407de0e6d5d5d57507"
+  },
+  "eval_config": {
+    "candidate_limit": 20,
+    "max_time": 4000,
+    "reward_scale": 20.0,
+    "aging_alpha": 0.05,
+    "normalization": {
+      "duration": 150,
+      "waiting": 400,
+      "backlog": 200
+    },
+    "workload": {
+      "task_count": 200,
+      "short_fraction": 0.7,
+      "short_work": [
+        5,
+        20
+      ],
+      "long_work": [
+        40,
+        100
+      ],
+      "cpu_choices": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "memory_choices": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "estimation_error": 0.15,
+      "loads": {
+        "low": 0.25,
+        "medium": 0.6,
+        "high": 1.05,
+        "burst": 0.65
+      },
+      "burst_period": 60,
+      "burst_length": 15,
+      "burst_peak": 2.8
+    },
+    "splits": {
+      "train": {
+        "seed": 5101,
+        "per_load": 24
+      },
+      "validation": {
+        "seed": 6202,
+        "per_load": 4
+      },
+      "validation_priority": {
+        "seed": 8517,
+        "per_load": 20
+      },
+      "test": {
+        "seed": 7303,
+        "per_load": 20
+      },
+      "generalization": {
+        "seed": 8404,
+        "per_load": 20
+      }
+    },
+    "generalization": {
+      "unseen_intensity": {
+        "base": "medium",
+        "intensity": 0.8
+      },
+      "long_heavy": {
+        "base": "medium",
+        "short_fraction": 0.45
+      },
+      "noisy_estimate": {
+        "base": "medium",
+        "estimation_error": 0.5
+      }
+    }
+  },
+  "runs": 1440,
+  "replayed_runs": 1280
+}

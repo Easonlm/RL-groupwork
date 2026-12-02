@@ -1,0 +1,203 @@
+{
+  "mode": "full",
+  "split": "dqn_test",
+  "split_options": {
+    "seed": 9628,
+    "per_load": 20
+  },
+  "experiment": {
+    "candidate_limit": 20,
+    "max_time": 4000,
+    "reward_scale": 20.0,
+    "aging_alpha": 0.05,
+    "normalization": {
+      "duration": 150,
+      "waiting": 400,
+      "backlog": 200
+    },
+    "workload": {
+      "task_count": 200,
+      "short_fraction": 0.7,
+      "short_work": [
+        5,
+        20
+      ],
+      "long_work": [
+        40,
+        100
+      ],
+      "cpu_choices": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "memory_choices": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "estimation_error": 0.15,
+      "loads": {
+        "low": 0.25,
+        "medium": 0.6,
+        "high": 1.05,
+        "burst": 0.65
+      },
+      "burst_period": 60,
+      "burst_length": 15,
+      "burst_peak": 2.8
+    },
+    "splits": {
+      "train": {
+        "seed": 5101,
+        "per_load": 24
+      },
+      "validation": {
+        "seed": 6202,
+        "per_load": 4
+      },
+      "validation_priority": {
+        "seed": 8517,
+        "per_load": 20
+      },
+      "test": {
+        "seed": 7303,
+        "per_load": 20
+      },
+      "generalization": {
+        "seed": 8404,
+        "per_load": 20
+      }
+    },
+    "generalization": {
+      "unseen_intensity": {
+        "base": "medium",
+        "intensity": 0.8
+      },
+      "long_heavy": {
+        "base": "medium",
+        "short_fraction": 0.45
+      },
+      "noisy_estimate": {
+        "base": "medium",
+        "estimation_error": 0.5
+      }
+    }
+  },
+  "nodes": [
+    {
+      "node_id": 0,
+      "cpu": 8,
+      "memory": 16,
+      "speed": 1.0
+    },
+    {
+      "node_id": 1,
+      "cpu": 16,
+      "memory": 32,
+      "speed": 1.5
+    },
+    {
+      "node_id": 2,
+      "cpu": 32,
+      "memory": 64,
+      "speed": 2.0
+    },
+    {
+      "node_id": 3,
+      "cpu": 16,
+      "memory": 64,
+      "speed": 1.2
+    }
+  ],
+  "entries": [
+    {
+      "candidate": "ppo81",
+      "seed": 42,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_backlog_seed42\\best_model.zip",
+      "sha256": "0cbb33a02dc12ea3eafaa971cfbbf15f244d1c60b48c638ba27ec597c38bbbb4",
+      "metadata_sha256": "b02893574fe0135be3d13749a84e6dddb47df181fbd6d7f4df51ed1d0a20e84f"
+    },
+    {
+      "candidate": "ppo81",
+      "seed": 43,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_backlog_seed43\\best_model.zip",
+      "sha256": "5ecf90c8ac241e7a49cf7faee6c140f57180e64f3ffd57c658bfb3966192c4cc",
+      "metadata_sha256": "5a371003ce7ae2680beea0dfa0d5b178b1fc37e80b7116eac9dec417f22110d5"
+    },
+    {
+      "candidate": "ppo81",
+      "seed": 44,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_backlog_seed44\\best_model.zip",
+      "sha256": "3090b6752cef569722bd46dda7a4218385df500f114291861780d81aed941e7a",
+      "metadata_sha256": "ff79dec9a54d27b49ca30f563558afd81e2e82a58137e557d24f176f30ca2628"
+    },
+    {
+      "candidate": "ppo21",
+      "seed": 42,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_backlog_task_seed42\\best_model.zip",
+      "sha256": "17c2261bbc14fdabac010f00506b18e7d2d2406e5878976d954f538ae87ab650",
+      "metadata_sha256": "1bde83318cb2bf101a94dd49e3f1f55047e4f3e06d0a9568955cc425a9b45e5e"
+    },
+    {
+      "candidate": "ppo21",
+      "seed": 43,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_backlog_task_seed43\\best_model.zip",
+      "sha256": "9eb74d1dc3a0aa333344af93669d13feebf106dd57a021d74043f47116c787f0",
+      "metadata_sha256": "b4983ca9fbdfc57a17ea94bcd984e0565d2b88e740a1ecd986939514cdee58e3"
+    },
+    {
+      "candidate": "ppo21",
+      "seed": 44,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_backlog_task_seed44\\best_model.zip",
+      "sha256": "0f040d81067a363d3d40ce525ac480db5e85e2afba92febea0771a26b24b093e",
+      "metadata_sha256": "d1d682382851971b2bda90c5371c1bb543dc591f2fa64e73434a8b6047f862bc"
+    },
+    {
+      "candidate": "dueling81",
+      "seed": 42,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_dueling_double_dqn_joint_seed42\\best_model.pt",
+      "sha256": "b1bce438ebcedfa74c193cb0e3599ca38fa8258a15e39bf959c7c952f25448d8",
+      "metadata_sha256": "9035a86935d129fc28cb4ad338add9681d6717f1acc2387c79a00c33fc769d55"
+    },
+    {
+      "candidate": "dueling81",
+      "seed": 43,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_dueling_double_dqn_joint_seed43\\best_model.pt",
+      "sha256": "0cfde51efe597cfea558d2ad8b1a0a857bac6e88d91869ecd56410a20370e4c5",
+      "metadata_sha256": "cd3bc67a60e19a27f51b3ba146a8d5e63d2701cff5ca988b3b1e67e4bc478af0"
+    },
+    {
+      "candidate": "dueling81",
+      "seed": 44,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_dueling_double_dqn_joint_seed44\\best_model.pt",
+      "sha256": "d6bad6cae70115d174e95c5bad4163adfb1a699c98b212ead8b23ee17791e77c",
+      "metadata_sha256": "2bf3db6b46a1839f6fa0cfd3c47fb8faa56e7ff181b36e9d839a4e735f6634c2"
+    },
+    {
+      "candidate": "dueling21",
+      "seed": 42,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_dueling_double_dqn_task_seed42\\best_model.pt",
+      "sha256": "544b3b287acd457ee40d4debf16ccf588e5bbfb1a8cc67f2f68768d2abf0422b",
+      "metadata_sha256": "63874beb85d1377d9ef17d01914108db9535c8a9625a06e9a61fda79af181d5a"
+    },
+    {
+      "candidate": "dueling21",
+      "seed": 43,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_dueling_double_dqn_task_seed43\\best_model.pt",
+      "sha256": "e7fb1f9a9f09c50a7c63d4405325e29c7c0424ec7d2c4c8bb687e7a29d9d47fa",
+      "metadata_sha256": "a62588146a1992fa51d2c26fa37aa38e36d0e8b8b4eb11339c7498afde988528"
+    },
+    {
+      "candidate": "dueling21",
+      "seed": 44,
+      "path": "C:\\T_download\\File_\\vscode\\py\\group-work\\results\\dqn_full\\models\\full_dueling_double_dqn_task_seed44\\best_model.pt",
+      "sha256": "5ad6ee1c46d7bcc37c2740e5bedbb154949e6e573480ff58babad5d249fbe9e4",
+      "metadata_sha256": "a13bd608a256819f82d5596762fcbb1de4eb284c2690635b5569afc319cb6447"
+    }
+  ]
+}

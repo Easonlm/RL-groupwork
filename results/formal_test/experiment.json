@@ -1,0 +1,1052 @@
+{
+  "split": "test",
+  "data_manifest": "C:\\T_download\\File_\\vscode\\py\\group-work\\data\\test\\manifest.json",
+  "data_sha256": "dee8f8d71c83836b8c8a487f11177e1384e2672e63feadbe0f4999eaa11e143e",
+  "config": {
+    "candidate_limit": 20,
+    "max_time": 4000,
+    "reward_scale": 20.0,
+    "aging_alpha": 0.05,
+    "normalization": {
+      "duration": 150,
+      "waiting": 400,
+      "backlog": 200
+    },
+    "workload": {
+      "task_count": 200,
+      "short_fraction": 0.7,
+      "short_work": [
+        5,
+        20
+      ],
+      "long_work": [
+        40,
+        100
+      ],
+      "cpu_choices": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "memory_choices": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "estimation_error": 0.15,
+      "loads": {
+        "low": 0.25,
+        "medium": 0.6,
+        "high": 1.05,
+        "burst": 0.65
+      },
+      "burst_period": 60,
+      "burst_length": 15,
+      "burst_peak": 2.8
+    },
+    "splits": {
+      "train": {
+        "seed": 5101,
+        "per_load": 24
+      },
+      "validation": {
+        "seed": 6202,
+        "per_load": 4
+      },
+      "test": {
+        "seed": 7303,
+        "per_load": 20
+      },
+      "generalization": {
+        "seed": 8404,
+        "per_load": 20
+      }
+    },
+    "generalization": {
+      "unseen_intensity": {
+        "base": "medium",
+        "intensity": 0.8
+      },
+      "long_heavy": {
+        "base": "medium",
+        "short_fraction": 0.45
+      },
+      "noisy_estimate": {
+        "base": "medium",
+        "estimation_error": 0.5
+      }
+    }
+  },
+  "nodes": [
+    {
+      "node_id": 0,
+      "cpu": 8,
+      "memory": 16,
+      "speed": 1.0
+    },
+    {
+      "node_id": 1,
+      "cpu": 16,
+      "memory": 32,
+      "speed": 1.5
+    },
+    {
+      "node_id": 2,
+      "cpu": 32,
+      "memory": 64,
+      "speed": 2.0
+    },
+    {
+      "node_id": 3,
+      "cpu": 16,
+      "memory": 64,
+      "speed": 1.2
+    }
+  ],
+  "workload_capacity": 0.6245595012198427,
+  "variants": [
+    {
+      "algorithm": "FCFS",
+      "variant": "FCFS",
+      "model_version": "rule-v1",
+      "training_seed": null,
+      "training_seconds": null,
+      "include_backlog": true,
+      "provenance": null
+    },
+    {
+      "algorithm": "SJF",
+      "variant": "SJF",
+      "model_version": "rule-v1",
+      "training_seed": null,
+      "training_seconds": null,
+      "include_backlog": true,
+      "provenance": null
+    },
+    {
+      "algorithm": "Aging",
+      "variant": "Aging",
+      "model_version": "rule-v1",
+      "training_seed": null,
+      "training_seconds": null,
+      "include_backlog": true,
+      "provenance": null
+    },
+    {
+      "algorithm": "PPO",
+      "variant": "PPO-seed42",
+      "model_version": "0aef08ba7bdae6449c7c321c251b23ad761b844c948fae98bbadeb2f15c8af57",
+      "training_seed": 42,
+      "training_seconds": 2538.7696954000276,
+      "include_backlog": true,
+      "provenance": {
+        "model_path": "models\\full_backlog_seed42\\best_model.zip",
+        "metadata": {
+          "mode": "full",
+          "seed": 42,
+          "include_backlog": true,
+          "parameter_counts": {
+            "actor": 42577,
+            "critic": 32257,
+            "total": 74834
+          },
+          "requested_steps": 500000,
+          "actual_steps": 501760,
+          "training_seconds_including_validation": 2538.7696954000276,
+          "best_step": 122880,
+          "best_validation_unfinished_ratio": 0.0,
+          "best_validation_cost_per_task": 26.075937500000002,
+          "training_config": {
+            "learning_rate": 0.0003,
+            "gamma": 1.0,
+            "gae_lambda": 0.95,
+            "n_steps": 2048,
+            "batch_size": 64,
+            "n_epochs": 10,
+            "clip_range": 0.2,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "total_timesteps": 500000,
+            "device": "cpu",
+            "torch_threads": 1,
+            "training_seeds": [
+              42,
+              43,
+              44
+            ],
+            "eval_every": 10000,
+            "checkpoint_every": 50000
+          },
+          "experiment": {
+            "candidate_limit": 20,
+            "max_time": 4000,
+            "reward_scale": 20.0,
+            "aging_alpha": 0.05,
+            "normalization": {
+              "duration": 150,
+              "waiting": 400,
+              "backlog": 200
+            },
+            "workload": {
+              "task_count": 200,
+              "short_fraction": 0.7,
+              "short_work": [
+                5,
+                20
+              ],
+              "long_work": [
+                40,
+                100
+              ],
+              "cpu_choices": [
+                1,
+                2,
+                4,
+                8,
+                16
+              ],
+              "memory_choices": [
+                2,
+                4,
+                8,
+                16,
+                32
+              ],
+              "estimation_error": 0.15,
+              "loads": {
+                "low": 0.25,
+                "medium": 0.6,
+                "high": 1.05,
+                "burst": 0.65
+              },
+              "burst_period": 60,
+              "burst_length": 15,
+              "burst_peak": 2.8
+            },
+            "splits": {
+              "train": {
+                "seed": 5101,
+                "per_load": 24
+              },
+              "validation": {
+                "seed": 6202,
+                "per_load": 4
+              },
+              "test": {
+                "seed": 7303,
+                "per_load": 20
+              },
+              "generalization": {
+                "seed": 8404,
+                "per_load": 20
+              }
+            },
+            "generalization": {
+              "unseen_intensity": {
+                "base": "medium",
+                "intensity": 0.8
+              },
+              "long_heavy": {
+                "base": "medium",
+                "short_fraction": 0.45
+              },
+              "noisy_estimate": {
+                "base": "medium",
+                "estimation_error": 0.5
+              }
+            }
+          },
+          "nodes": [
+            {
+              "node_id": 0,
+              "cpu": 8,
+              "memory": 16,
+              "speed": 1.0
+            },
+            {
+              "node_id": 1,
+              "cpu": 16,
+              "memory": 32,
+              "speed": 1.5
+            },
+            {
+              "node_id": 2,
+              "cpu": 32,
+              "memory": 64,
+              "speed": 2.0
+            },
+            {
+              "node_id": 3,
+              "cpu": 16,
+              "memory": 64,
+              "speed": 1.2
+            }
+          ],
+          "data": {
+            "train": {
+              "manifest_sha256": "2a88b6060c066998a6dd12766640f78740ed9e685e34811efcda7b018333adf5",
+              "sequences": [
+                "train-low-00",
+                "train-low-01",
+                "train-low-02",
+                "train-low-03",
+                "train-low-04",
+                "train-low-05",
+                "train-low-06",
+                "train-low-07",
+                "train-low-08",
+                "train-low-09",
+                "train-low-10",
+                "train-low-11",
+                "train-low-12",
+                "train-low-13",
+                "train-low-14",
+                "train-low-15",
+                "train-low-16",
+                "train-low-17",
+                "train-low-18",
+                "train-low-19",
+                "train-low-20",
+                "train-low-21",
+                "train-low-22",
+                "train-low-23",
+                "train-medium-00",
+                "train-medium-01",
+                "train-medium-02",
+                "train-medium-03",
+                "train-medium-04",
+                "train-medium-05",
+                "train-medium-06",
+                "train-medium-07",
+                "train-medium-08",
+                "train-medium-09",
+                "train-medium-10",
+                "train-medium-11",
+                "train-medium-12",
+                "train-medium-13",
+                "train-medium-14",
+                "train-medium-15",
+                "train-medium-16",
+                "train-medium-17",
+                "train-medium-18",
+                "train-medium-19",
+                "train-medium-20",
+                "train-medium-21",
+                "train-medium-22",
+                "train-medium-23",
+                "train-high-00",
+                "train-high-01",
+                "train-high-02",
+                "train-high-03",
+                "train-high-04",
+                "train-high-05",
+                "train-high-06",
+                "train-high-07",
+                "train-high-08",
+                "train-high-09",
+                "train-high-10",
+                "train-high-11",
+                "train-high-12",
+                "train-high-13",
+                "train-high-14",
+                "train-high-15",
+                "train-high-16",
+                "train-high-17",
+                "train-high-18",
+                "train-high-19",
+                "train-high-20",
+                "train-high-21",
+                "train-high-22",
+                "train-high-23",
+                "train-burst-00",
+                "train-burst-01",
+                "train-burst-02",
+                "train-burst-03",
+                "train-burst-04",
+                "train-burst-05",
+                "train-burst-06",
+                "train-burst-07",
+                "train-burst-08",
+                "train-burst-09",
+                "train-burst-10",
+                "train-burst-11",
+                "train-burst-12",
+                "train-burst-13",
+                "train-burst-14",
+                "train-burst-15",
+                "train-burst-16",
+                "train-burst-17",
+                "train-burst-18",
+                "train-burst-19",
+                "train-burst-20",
+                "train-burst-21",
+                "train-burst-22",
+                "train-burst-23"
+              ]
+            },
+            "validation": {
+              "manifest_sha256": "fdaaab9637c02ae0fbffee340612b4e8c1c9d3209ee8e06728e86fe40399e944",
+              "sequences": [
+                "validation-low-00",
+                "validation-low-01",
+                "validation-low-02",
+                "validation-low-03",
+                "validation-medium-00",
+                "validation-medium-01",
+                "validation-medium-02",
+                "validation-medium-03",
+                "validation-high-00",
+                "validation-high-01",
+                "validation-high-02",
+                "validation-high-03",
+                "validation-burst-00",
+                "validation-burst-01",
+                "validation-burst-02",
+                "validation-burst-03"
+              ]
+            }
+          },
+          "python": "3.11.9",
+          "platform": "Windows-10-10.0.26200-SP0",
+          "versions": {
+            "numpy": "1.26.4",
+            "pandas": "2.3.3",
+            "PyYAML": "6.0.2",
+            "gymnasium": "1.2.0",
+            "torch": "2.7.1+cpu",
+            "stable-baselines3": "2.7.0",
+            "sb3-contrib": "2.7.0",
+            "matplotlib": "3.10.0",
+            "pyparsing": "3.2.3",
+            "plotly": "6.3.0",
+            "streamlit": "1.49.1",
+            "pyarrow": "21.0.0",
+            "pytest": "8.4.2"
+          },
+          "model_sha256": {
+            "best_model.zip": "0aef08ba7bdae6449c7c321c251b23ad761b844c948fae98bbadeb2f15c8af57",
+            "final_model.zip": "3142516438c7fb40271ba742d73144444a7455be794f33e4509ad0fa962702a2"
+          },
+          "log_path": "C:\\T_download\\File_\\vscode\\py\\group-work\\logs\\full_backlog_seed42"
+        }
+      }
+    },
+    {
+      "algorithm": "PPO",
+      "variant": "PPO-seed43",
+      "model_version": "3a9603c220e57bf980bfb595d99efa0db1bb2de3684cc41140c445215ad5f54c",
+      "training_seed": 43,
+      "training_seconds": 2509.902148199966,
+      "include_backlog": true,
+      "provenance": {
+        "model_path": "models\\full_backlog_seed43\\best_model.zip",
+        "metadata": {
+          "mode": "full",
+          "seed": 43,
+          "include_backlog": true,
+          "parameter_counts": {
+            "actor": 42577,
+            "critic": 32257,
+            "total": 74834
+          },
+          "requested_steps": 500000,
+          "actual_steps": 501760,
+          "training_seconds_including_validation": 2509.902148199966,
+          "best_step": 399360,
+          "best_validation_unfinished_ratio": 0.0,
+          "best_validation_cost_per_task": 25.4928125,
+          "training_config": {
+            "learning_rate": 0.0003,
+            "gamma": 1.0,
+            "gae_lambda": 0.95,
+            "n_steps": 2048,
+            "batch_size": 64,
+            "n_epochs": 10,
+            "clip_range": 0.2,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "total_timesteps": 500000,
+            "device": "cpu",
+            "torch_threads": 1,
+            "training_seeds": [
+              42,
+              43,
+              44
+            ],
+            "eval_every": 10000,
+            "checkpoint_every": 50000
+          },
+          "experiment": {
+            "candidate_limit": 20,
+            "max_time": 4000,
+            "reward_scale": 20.0,
+            "aging_alpha": 0.05,
+            "normalization": {
+              "duration": 150,
+              "waiting": 400,
+              "backlog": 200
+            },
+            "workload": {
+              "task_count": 200,
+              "short_fraction": 0.7,
+              "short_work": [
+                5,
+                20
+              ],
+              "long_work": [
+                40,
+                100
+              ],
+              "cpu_choices": [
+                1,
+                2,
+                4,
+                8,
+                16
+              ],
+              "memory_choices": [
+                2,
+                4,
+                8,
+                16,
+                32
+              ],
+              "estimation_error": 0.15,
+              "loads": {
+                "low": 0.25,
+                "medium": 0.6,
+                "high": 1.05,
+                "burst": 0.65
+              },
+              "burst_period": 60,
+              "burst_length": 15,
+              "burst_peak": 2.8
+            },
+            "splits": {
+              "train": {
+                "seed": 5101,
+                "per_load": 24
+              },
+              "validation": {
+                "seed": 6202,
+                "per_load": 4
+              },
+              "test": {
+                "seed": 7303,
+                "per_load": 20
+              },
+              "generalization": {
+                "seed": 8404,
+                "per_load": 20
+              }
+            },
+            "generalization": {
+              "unseen_intensity": {
+                "base": "medium",
+                "intensity": 0.8
+              },
+              "long_heavy": {
+                "base": "medium",
+                "short_fraction": 0.45
+              },
+              "noisy_estimate": {
+                "base": "medium",
+                "estimation_error": 0.5
+              }
+            }
+          },
+          "nodes": [
+            {
+              "node_id": 0,
+              "cpu": 8,
+              "memory": 16,
+              "speed": 1.0
+            },
+            {
+              "node_id": 1,
+              "cpu": 16,
+              "memory": 32,
+              "speed": 1.5
+            },
+            {
+              "node_id": 2,
+              "cpu": 32,
+              "memory": 64,
+              "speed": 2.0
+            },
+            {
+              "node_id": 3,
+              "cpu": 16,
+              "memory": 64,
+              "speed": 1.2
+            }
+          ],
+          "data": {
+            "train": {
+              "manifest_sha256": "2a88b6060c066998a6dd12766640f78740ed9e685e34811efcda7b018333adf5",
+              "sequences": [
+                "train-low-00",
+                "train-low-01",
+                "train-low-02",
+                "train-low-03",
+                "train-low-04",
+                "train-low-05",
+                "train-low-06",
+                "train-low-07",
+                "train-low-08",
+                "train-low-09",
+                "train-low-10",
+                "train-low-11",
+                "train-low-12",
+                "train-low-13",
+                "train-low-14",
+                "train-low-15",
+                "train-low-16",
+                "train-low-17",
+                "train-low-18",
+                "train-low-19",
+                "train-low-20",
+                "train-low-21",
+                "train-low-22",
+                "train-low-23",
+                "train-medium-00",
+                "train-medium-01",
+                "train-medium-02",
+                "train-medium-03",
+                "train-medium-04",
+                "train-medium-05",
+                "train-medium-06",
+                "train-medium-07",
+                "train-medium-08",
+                "train-medium-09",
+                "train-medium-10",
+                "train-medium-11",
+                "train-medium-12",
+                "train-medium-13",
+                "train-medium-14",
+                "train-medium-15",
+                "train-medium-16",
+                "train-medium-17",
+                "train-medium-18",
+                "train-medium-19",
+                "train-medium-20",
+                "train-medium-21",
+                "train-medium-22",
+                "train-medium-23",
+                "train-high-00",
+                "train-high-01",
+                "train-high-02",
+                "train-high-03",
+                "train-high-04",
+                "train-high-05",
+                "train-high-06",
+                "train-high-07",
+                "train-high-08",
+                "train-high-09",
+                "train-high-10",
+                "train-high-11",
+                "train-high-12",
+                "train-high-13",
+                "train-high-14",
+                "train-high-15",
+                "train-high-16",
+                "train-high-17",
+                "train-high-18",
+                "train-high-19",
+                "train-high-20",
+                "train-high-21",
+                "train-high-22",
+                "train-high-23",
+                "train-burst-00",
+                "train-burst-01",
+                "train-burst-02",
+                "train-burst-03",
+                "train-burst-04",
+                "train-burst-05",
+                "train-burst-06",
+                "train-burst-07",
+                "train-burst-08",
+                "train-burst-09",
+                "train-burst-10",
+                "train-burst-11",
+                "train-burst-12",
+                "train-burst-13",
+                "train-burst-14",
+                "train-burst-15",
+                "train-burst-16",
+                "train-burst-17",
+                "train-burst-18",
+                "train-burst-19",
+                "train-burst-20",
+                "train-burst-21",
+                "train-burst-22",
+                "train-burst-23"
+              ]
+            },
+            "validation": {
+              "manifest_sha256": "fdaaab9637c02ae0fbffee340612b4e8c1c9d3209ee8e06728e86fe40399e944",
+              "sequences": [
+                "validation-low-00",
+                "validation-low-01",
+                "validation-low-02",
+                "validation-low-03",
+                "validation-medium-00",
+                "validation-medium-01",
+                "validation-medium-02",
+                "validation-medium-03",
+                "validation-high-00",
+                "validation-high-01",
+                "validation-high-02",
+                "validation-high-03",
+                "validation-burst-00",
+                "validation-burst-01",
+                "validation-burst-02",
+                "validation-burst-03"
+              ]
+            }
+          },
+          "python": "3.11.9",
+          "platform": "Windows-10-10.0.26200-SP0",
+          "versions": {
+            "numpy": "1.26.4",
+            "pandas": "2.3.3",
+            "PyYAML": "6.0.2",
+            "gymnasium": "1.2.0",
+            "torch": "2.7.1+cpu",
+            "stable-baselines3": "2.7.0",
+            "sb3-contrib": "2.7.0",
+            "matplotlib": "3.10.0",
+            "pyparsing": "3.2.3",
+            "plotly": "6.3.0",
+            "streamlit": "1.49.1",
+            "pyarrow": "21.0.0",
+            "pytest": "8.4.2"
+          },
+          "model_sha256": {
+            "best_model.zip": "3a9603c220e57bf980bfb595d99efa0db1bb2de3684cc41140c445215ad5f54c",
+            "final_model.zip": "bcbe338fcc2b4aea38e75a1386ab57e32e458fc5408e080b13afaaec1645b540"
+          },
+          "log_path": "C:\\T_download\\File_\\vscode\\py\\group-work\\logs\\full_backlog_seed43"
+        }
+      }
+    },
+    {
+      "algorithm": "PPO",
+      "variant": "PPO-seed44",
+      "model_version": "9ea114e4f17f0e48bb21f8ba6fadb92b1e121436fe2be8bc709e9404dff11d50",
+      "training_seed": 44,
+      "training_seconds": 2500.2557093000505,
+      "include_backlog": true,
+      "provenance": {
+        "model_path": "models\\full_backlog_seed44\\best_model.zip",
+        "metadata": {
+          "mode": "full",
+          "seed": 44,
+          "include_backlog": true,
+          "parameter_counts": {
+            "actor": 42577,
+            "critic": 32257,
+            "total": 74834
+          },
+          "requested_steps": 500000,
+          "actual_steps": 501760,
+          "training_seconds_including_validation": 2500.2557093000505,
+          "best_step": 92160,
+          "best_validation_unfinished_ratio": 0.0,
+          "best_validation_cost_per_task": 26.5009375,
+          "training_config": {
+            "learning_rate": 0.0003,
+            "gamma": 1.0,
+            "gae_lambda": 0.95,
+            "n_steps": 2048,
+            "batch_size": 64,
+            "n_epochs": 10,
+            "clip_range": 0.2,
+            "ent_coef": 0.01,
+            "vf_coef": 0.5,
+            "max_grad_norm": 0.5,
+            "hidden_sizes": [
+              128,
+              128
+            ],
+            "total_timesteps": 500000,
+            "device": "cpu",
+            "torch_threads": 1,
+            "training_seeds": [
+              42,
+              43,
+              44
+            ],
+            "eval_every": 10000,
+            "checkpoint_every": 50000
+          },
+          "experiment": {
+            "candidate_limit": 20,
+            "max_time": 4000,
+            "reward_scale": 20.0,
+            "aging_alpha": 0.05,
+            "normalization": {
+              "duration": 150,
+              "waiting": 400,
+              "backlog": 200
+            },
+            "workload": {
+              "task_count": 200,
+              "short_fraction": 0.7,
+              "short_work": [
+                5,
+                20
+              ],
+              "long_work": [
+                40,
+                100
+              ],
+              "cpu_choices": [
+                1,
+                2,
+                4,
+                8,
+                16
+              ],
+              "memory_choices": [
+                2,
+                4,
+                8,
+                16,
+                32
+              ],
+              "estimation_error": 0.15,
+              "loads": {
+                "low": 0.25,
+                "medium": 0.6,
+                "high": 1.05,
+                "burst": 0.65
+              },
+              "burst_period": 60,
+              "burst_length": 15,
+              "burst_peak": 2.8
+            },
+            "splits": {
+              "train": {
+                "seed": 5101,
+                "per_load": 24
+              },
+              "validation": {
+                "seed": 6202,
+                "per_load": 4
+              },
+              "test": {
+                "seed": 7303,
+                "per_load": 20
+              },
+              "generalization": {
+                "seed": 8404,
+                "per_load": 20
+              }
+            },
+            "generalization": {
+              "unseen_intensity": {
+                "base": "medium",
+                "intensity": 0.8
+              },
+              "long_heavy": {
+                "base": "medium",
+                "short_fraction": 0.45
+              },
+              "noisy_estimate": {
+                "base": "medium",
+                "estimation_error": 0.5
+              }
+            }
+          },
+          "nodes": [
+            {
+              "node_id": 0,
+              "cpu": 8,
+              "memory": 16,
+              "speed": 1.0
+            },
+            {
+              "node_id": 1,
+              "cpu": 16,
+              "memory": 32,
+              "speed": 1.5
+            },
+            {
+              "node_id": 2,
+              "cpu": 32,
+              "memory": 64,
+              "speed": 2.0
+            },
+            {
+              "node_id": 3,
+              "cpu": 16,
+              "memory": 64,
+              "speed": 1.2
+            }
+          ],
+          "data": {
+            "train": {
+              "manifest_sha256": "2a88b6060c066998a6dd12766640f78740ed9e685e34811efcda7b018333adf5",
+              "sequences": [
+                "train-low-00",
+                "train-low-01",
+                "train-low-02",
+                "train-low-03",
+                "train-low-04",
+                "train-low-05",
+                "train-low-06",
+                "train-low-07",
+                "train-low-08",
+                "train-low-09",
+                "train-low-10",
+                "train-low-11",
+                "train-low-12",
+                "train-low-13",
+                "train-low-14",
+                "train-low-15",
+                "train-low-16",
+                "train-low-17",
+                "train-low-18",
+                "train-low-19",
+                "train-low-20",
+                "train-low-21",
+                "train-low-22",
+                "train-low-23",
+                "train-medium-00",
+                "train-medium-01",
+                "train-medium-02",
+                "train-medium-03",
+                "train-medium-04",
+                "train-medium-05",
+                "train-medium-06",
+                "train-medium-07",
+                "train-medium-08",
+                "train-medium-09",
+                "train-medium-10",
+                "train-medium-11",
+                "train-medium-12",
+                "train-medium-13",
+                "train-medium-14",
+                "train-medium-15",
+                "train-medium-16",
+                "train-medium-17",
+                "train-medium-18",
+                "train-medium-19",
+                "train-medium-20",
+                "train-medium-21",
+                "train-medium-22",
+                "train-medium-23",
+                "train-high-00",
+                "train-high-01",
+                "train-high-02",
+                "train-high-03",
+                "train-high-04",
+                "train-high-05",
+                "train-high-06",
+                "train-high-07",
+                "train-high-08",
+                "train-high-09",
+                "train-high-10",
+                "train-high-11",
+                "train-high-12",
+                "train-high-13",
+                "train-high-14",
+                "train-high-15",
+                "train-high-16",
+                "train-high-17",
+                "train-high-18",
+                "train-high-19",
+                "train-high-20",
+                "train-high-21",
+                "train-high-22",
+                "train-high-23",
+                "train-burst-00",
+                "train-burst-01",
+                "train-burst-02",
+                "train-burst-03",
+                "train-burst-04",
+                "train-burst-05",
+                "train-burst-06",
+                "train-burst-07",
+                "train-burst-08",
+                "train-burst-09",
+                "train-burst-10",
+                "train-burst-11",
+                "train-burst-12",
+                "train-burst-13",
+                "train-burst-14",
+                "train-burst-15",
+                "train-burst-16",
+                "train-burst-17",
+                "train-burst-18",
+                "train-burst-19",
+                "train-burst-20",
+                "train-burst-21",
+                "train-burst-22",
+                "train-burst-23"
+              ]
+            },
+            "validation": {
+              "manifest_sha256": "fdaaab9637c02ae0fbffee340612b4e8c1c9d3209ee8e06728e86fe40399e944",
+              "sequences": [
+                "validation-low-00",
+                "validation-low-01",
+                "validation-low-02",
+                "validation-low-03",
+                "validation-medium-00",
+                "validation-medium-01",
+                "validation-medium-02",
+                "validation-medium-03",
+                "validation-high-00",
+                "validation-high-01",
+                "validation-high-02",
+                "validation-high-03",
+                "validation-burst-00",
+                "validation-burst-01",
+                "validation-burst-02",
+                "validation-burst-03"
+              ]
+            }
+          },
+          "python": "3.11.9",
+          "platform": "Windows-10-10.0.26200-SP0",
+          "versions": {
+            "numpy": "1.26.4",
+            "pandas": "2.3.3",
+            "PyYAML": "6.0.2",
+            "gymnasium": "1.2.0",
+            "torch": "2.7.1+cpu",
+            "stable-baselines3": "2.7.0",
+            "sb3-contrib": "2.7.0",
+            "matplotlib": "3.10.0",
+            "pyparsing": "3.2.3",
+            "plotly": "6.3.0",
+            "streamlit": "1.49.1",
+            "pyarrow": "21.0.0",
+            "pytest": "8.4.2"
+          },
+          "model_sha256": {
+            "best_model.zip": "9ea114e4f17f0e48bb21f8ba6fadb92b1e121436fe2be8bc709e9404dff11d50",
+            "final_model.zip": "d86bc5880ed6250b0a198631af15366e349a166425786404732d12ccde63854e"
+          },
+          "log_path": "C:\\T_download\\File_\\vscode\\py\\group-work\\logs\\full_backlog_seed44"
+        }
+      }
+    }
+  ]
+}
